@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cognitive Debt Behind AI Productivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE editorial long-form essay that shares one system with Karen's Figma deck
+   IDEA the deck carried onto the web: warm paper, serif claims, small red section labels, big serif numbers
+   PICTURE the deck's debt curve (output in ink, skill in red, debt as a red wash), made live with modes and a time slider
+   COLOUR paper #f8f6f1, ink #1a1a1c, muted #5c5954, rule #d9d4c9, oxblood #942924, steel blue #245285; same roles at night
+   TYPE Newsreader Medium for headlines and numbers, Inter for text and labels
+   LAYOUT laptop: label, two-tone headline, then the 57% stat beside the curve; phone: headline, curve, stat */
+:root{color-scheme:light;
+--bg:#f8f6f1;--paper:#fdfcf9;--ink:#1a1a1c;--mute:#5c5954;--rule:#d9d4c9;
+--red:#942924;--blue:#245285;--redbg:rgba(148,41,36,.15);--bluebg:rgba(36,82,133,.1);--onink:#fdfcf9;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,sans-serif;
+--teal:var(--blue);--claret:var(--red);--claretbg:var(--redbg);--tealbg:var(--bluebg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141413;--paper:#1c1b19;--ink:#eeebe4;--mute:#a6a198;--rule:#36342f;--red:#e27a6f;--blue:#8db3e3;--redbg:rgba(226,122,111,.2);--bluebg:rgba(141,179,227,.16);--onink:#141413}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141413;--paper:#1c1b19;--ink:#eeebe4;--mute:#a6a198;--rule:#36342f;--red:#e27a6f;--blue:#8db3e3;--redbg:rgba(226,122,111,.2);--bluebg:rgba(141,179,227,.16);--onink:#141413}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+img{max-width:100%}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:40}
+.eyebrow{font:600 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.eyebrow.m{color:var(--mute)}
+.rule-mark{display:block;width:24px;height:2px;background:var(--red);margin-bottom:12px}
+.hero{padding-bottom:20px}
+h1{font:500 clamp(38px,5.6vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margin:0;max-width:24ch;text-wrap:balance}
+.dek{font:500 clamp(24px,3vw,36px)/1.15 var(--serif);color:var(--mute);letter-spacing:-.01em;margin:6px 0 18px;max-width:40ch;text-wrap:balance}
+.byline{font-size:14px;color:var(--mute);margin:0}
+.herogrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:28px 56px;margin-top:clamp(28px,4vw,48px);align-items:start}
+.stat .num{font:400 clamp(96px,12vw,150px)/.9 var(--serif);color:var(--red);letter-spacing:-.03em;margin:4px 0 14px}
+.stat p{margin:0 0 10px;font-size:17px;max-width:30ch}
+.stat .src{margin:0 0 18px}
+.stat .eyebrow{font-size:13px;margin:0 0 6px}
+.why{font:italic 400 21px/1.3 var(--serif);border-top:1px solid var(--rule);padding-top:16px;margin:0;max-width:28ch}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px/1.2 var(--sans);min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:500 14px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg text.it{font:italic 400 22px var(--serif);fill:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle}
+.readout{font-size:17px;margin:12px 0 0;min-height:3.3em}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+nav.toc{position:relative;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.toc .in{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+nav.toc .scroll{display:flex;gap:6px;overflow-x:auto;flex:1;padding:8px 0 10px}
+nav.toc .scroll a{flex:none;min-width:104px;font:600 13px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:12px 2px 8px;border-top:2px solid var(--rule)}
+nav.toc .scroll a.on{color:var(--red);border-top-color:var(--red)}
+nav.toc .scroll a:hover{color:var(--ink)}
+#theme{position:fixed;top:12px;right:max(16px,env(safe-area-inset-right,0px));z-index:45;display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:44px;font-size:13px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border:1px solid var(--rule);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+#theme .tl{color:var(--mute)}
+#theme[aria-checked=false] .tl:first-child,#theme[aria-checked=true] .tl:last-child{color:var(--ink)}
+#theme .sw{position:relative;width:40px;height:22px;border-radius:11px;background:var(--rule)}
+#theme .sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+#theme[aria-checked=true] .sw{background:var(--red)}
+#theme[aria-checked=true] .sw i{left:21px;background:var(--onink)}
+.hero{padding-top:clamp(64px,6vw,72px)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+article{max-width:680px;margin:0 auto}
+article h2{font:500 clamp(30px,3.4vw,40px)/1.08 var(--serif);letter-spacing:-.015em;margin:2.2em 0 .55em;text-wrap:balance}
+article h2::before{content:"";display:block;width:24px;height:2px;background:var(--red);margin-bottom:16px}
+article p,article li{margin:0 0 1.1em}
+article ul{padding-left:1.2em}
+article li::marker{color:var(--red)}
+.wide{width:min(1060px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);margin:32px 0 36px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,2.6vw,32px)}
+.panel h3{font:500 clamp(24px,2.6vw,30px)/1.12 var(--serif);letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.panel .sub{font-size:15px;color:var(--mute);margin:0 0 20px}
+.rows{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:14px;align-items:center;font-size:15px}
+.row .lab b{display:block;font-weight:600}
+.row .lab span{color:var(--mute);font-size:13px}
+.track{position:relative;height:30px}
+.track .zero{position:absolute;top:-4px;bottom:-4px;width:1.5px;background:var(--ink)}
+.track .b{position:absolute;top:3px;height:24px}
+.val{font:500 22px/1 var(--serif);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.pos{background:var(--ink)}
+.neg{background:var(--red)}
+.quiet{background:var(--blue)}
+.src{font-size:13px;color:var(--mute);margin:16px 0 0}
+.dumb{position:relative;height:78px;margin:6px 0 4px}
+.dumb .ln{position:absolute;top:28px;height:2px;background:var(--rule)}
+.dumb .pt{position:absolute;top:21px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--red);background:var(--paper)}
+.dumb .pt.on{background:var(--red)}
+.dumb .tag{position:absolute;top:-2px;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.dumb .tag.lo{top:50px}
+.big{font:400 clamp(44px,7vw,84px)/1 var(--serif);letter-spacing:-.02em;color:var(--red);white-space:nowrap;margin:4px 0 8px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lv h4{font:500 clamp(30px,3.4vw,40px)/1.05 var(--serif);margin:0 0 14px;letter-spacing:-.015em}
+.lv .bar{display:block;height:9px;border-radius:5px;margin-bottom:14px}
+.lv .how{font-size:17px;font-weight:500;margin:0 0 10px}
+.lv dl{margin:0;font-size:15px}
+.lv dt{color:var(--mute);font-size:13px;margin-top:8px}
+.lv dd{margin:0}
+.lv-a h4{color:var(--ink)}.lv-a .bar{background:var(--ink)}
+.lv-g h4{color:var(--blue)}.lv-g .bar{background:var(--blue)}
+.lv-c h4{color:var(--red)}.lv-c .bar{background:var(--red)}
+.spectrum{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute);margin-top:22px;padding-top:8px;border-top:1.5px solid var(--mute);position:relative}
+.spectrum::after{content:"";position:absolute;right:0;top:-6px;width:9px;height:9px;border-top:1.5px solid var(--mute);border-right:1.5px solid var(--mute);transform:rotate(45deg)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;white-space:nowrap}
+.p-Automate{background:var(--ink);color:var(--onink)}
+.p-Guide{background:var(--blue);color:var(--onink)}
+.p-Challenge,.p-AI{background:var(--red);color:var(--onink)}
+button[aria-pressed=true] .pill{box-shadow:0 0 0 2px var(--onink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.toolbar .score{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.task{border:1px solid var(--rule);border-radius:6px;padding:14px;background:var(--bg)}
+.task p{margin:0 0 10px;font-weight:600;font-size:15px}
+.task .opts{display:flex;gap:6px;flex-wrap:wrap}
+.task .opts button{font-size:14px;padding:6px 12px;min-height:40px}
+.task .fb{font-size:14px;margin:10px 0 0;color:var(--mute);font-weight:400}
+.task.ok{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue)}
+.task.no{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.days button{display:flex;gap:8px;align-items:center}
+.weekgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.daycard{border:1px solid var(--rule);border-radius:6px;padding:18px;background:var(--bg);min-height:200px}
+.daycard h4{font:500 22px/1.2 var(--serif);margin:0 0 10px}
+.daycard p{margin:10px 0 0;font-size:15px}
+.meters{display:grid;gap:12px;align-content:start}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;font-size:15px}
+.meter .t{grid-column:1/-1;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.meter .t i{display:block;height:100%;background:var(--blue)}
+.meter .s{font-weight:600;white-space:nowrap}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.calc label{display:block;font-size:15px;font-weight:600;margin:0 0 6px}
+.calc input{font:16px var(--sans);width:100%;max-width:240px;min-height:44px;padding:8px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);margin-bottom:16px}
+.calc input:hover{border-color:var(--ink)}
+.res .big{font-size:clamp(34px,4.6vw,54px)}
+.res table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+.res td{padding:9px 0;border-top:1px solid var(--rule);vertical-align:top}
+.res td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;padding-left:12px}
+.refs,.discl{max-width:780px;margin:0 auto}
+.refs p{font-size:15px;padding-left:2em;text-indent:-2em;margin:0 0 .75em;overflow-wrap:anywhere}
+.refs h2,.discl h2{font:500 36px/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 18px}
+details{border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:0 18px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+details[open]{padding-bottom:16px}
+.discl details h2{font:500 21px/1.2 var(--serif);margin:20px 0 8px}
+.discl details p,.discl details li{font-size:15px}
+footer.dark{background:var(--ink);color:var(--onink)}
+footer.dark a{color:inherit}
+footer p{margin:0 0 4px;font-size:14px}
+footer .sig{font:500 26px/1.2 var(--serif);margin-bottom:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;width:100%;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid var(--bg);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.ctrls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:4px}
+.scrub label,.scrub output{font-size:14px;font-weight:600;white-space:nowrap}
+.gapbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.gapbar .t{height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.gapbar .t i{display:block;height:100%;background:var(--red)}
+.term{all:unset;cursor:pointer;font-style:italic;border-bottom:1.5px dotted var(--red);color:inherit}
+.term:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#pop{position:absolute;z-index:50;max-width:300px;background:var(--ink);color:var(--onink);font-size:15px;line-height:1.45;padding:14px 16px;border-radius:6px;display:none}
+#pop b{display:block;font:500 19px/1.2 var(--serif);margin-bottom:4px}
+.q{border-top:1px solid var(--rule);padding:14px 0}
+.q p{margin:0 0 10px;font-weight:600;font-size:16px}
+.q .opts{display:flex;flex-wrap:wrap;gap:6px}
+.q .opts button{font-size:14px;padding:6px 14px;min-height:40px}
+.q .fb{font-weight:400;font-size:14px;color:var(--mute);margin:10px 0 0}
+.q button:disabled{cursor:default;opacity:1}
+.q button.right{background:var(--blue);border-color:var(--blue);color:var(--onink)}
+.q button.wrong{background:var(--red);border-color:var(--red);color:var(--onink)}
+.scres{margin:14px 0;min-height:1.5em}
+.scres b{font:500 20px var(--serif)}
+.checks{display:grid;gap:8px;margin-bottom:16px}
+.checks label{display:flex;gap:12px;align-items:flex-start;font-size:15px;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);cursor:pointer}
+.checks label:has(input:checked){border-color:var(--blue);background:var(--bluebg)}
+.checks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.big-m{font-size:16px}
+.big-m .t{height:10px}
+.plan{white-space:pre-wrap;font:15px/1.5 var(--sans);background:var(--bg);border:1px dashed var(--rule);border-radius:6px;padding:12px 14px;margin:0 0 12px;min-height:3em}
+.guess{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;margin-bottom:18px}
+.guess label{font-weight:600;font-size:15px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 8.5em auto;gap:14px;align-items:center}
+.grow output{font:500 20px var(--serif);white-space:nowrap;text-align:right}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:1.1em}
+.obj{margin:0;background:var(--paper);padding:0 18px}
+.obj summary{display:block;padding:16px 0;font:500 21px/1.25 var(--serif)}
+.obj summary span{display:block;font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.obj summary::after{content:"Read the response →";display:block;margin-top:10px;font:600 14px var(--sans);color:var(--blue)}
+.obj[open] summary::after{content:"Hide"}
+.obj p{font-size:16px;margin:0 0 16px}
+#metr .row.hide .b{opacity:0}
+#metr .row.hide .val{color:transparent}
+#metr .row .b.you{background:none;border:2px dashed var(--ink)}
+@media(max-width:820px){.herogrid{grid-template-columns:minmax(0,1fr)}.herogrid .stat{order:2}.levels{grid-template-columns:minmax(0,1fr)}.weekgrid{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}.stat .num{font-size:96px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 84px}.row .track{grid-column:1/-1;grid-row:2}.fig{min-height:280px}.toolbar .score{margin-left:0;flex-basis:100%}.grow{grid-template-columns:minmax(0,1fr) auto}.grow input{grid-column:1/-1}nav.toc .scroll a{min-width:auto;padding-inline:4px}}
+@media(prefers-reduced-motion:no-preference){#theme .sw i{transition:left .2s ease}.meter .t i,.track .b,.gapbar .t i{transition:width .45s ease,left .45s ease}}
+/* editorial restyle: magazine reading, fewer template tells */
+article>p:not(.note),article>ul li{font:400 20px/1.6 var(--serif);letter-spacing:-.003em}
+article>p:first-of-type::first-letter{float:left;font:500 4.1em/.82 var(--serif);margin:.06em .1em 0 0;color:var(--ink)}
+.rule-mark,article h2::before{display:none}
+article h2{font-size:clamp(27px,3vw,34px);margin-top:2.3em}
+.eyebrow{font:500 15px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--mute)}
+.hero>.wrap>.eyebrow{font:italic 400 20px var(--serif);color:var(--red)}
+.panel .eyebrow{display:none}
+.panel{background:transparent;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);border-radius:0;padding:16px 0 24px}
+.panel h3{font-size:clamp(22px,2.3vw,27px)}
+button{border-radius:2px;font-weight:500;min-height:40px;padding:8px 14px}
+button:hover{background:var(--bg)}
+button[aria-pressed=true]:hover{background:var(--ink)}
+.pill{border-radius:2px;font-weight:500}
+.task,.daycard,.checks label,details,.guess,.plan,.calc input{border-radius:2px}
+.task,.daycard,.checks label,.guess{background:transparent}
+nav.toc .scroll a{font:500 14px/1.2 var(--sans);letter-spacing:0;text-transform:none}
+#theme{border-radius:2px;box-shadow:none;backdrop-filter:none;background:var(--bg)}
+#theme .sw{border-radius:2px;width:36px;height:18px}
+#theme .sw i{border-radius:1px;width:12px;height:12px}
+#theme[aria-checked=true] .sw i{left:21px}
+.obj{border-radius:0;border:0;border-top:1px solid var(--rule);background:transparent;padding:0}
+.objs{gap:0 28px}
+.obj summary span{font:italic 400 16px var(--serif);letter-spacing:0;text-transform:none;color:var(--mute)}
+.obj summary::after{content:"Response";font:500 14px var(--sans);text-decoration:underline;text-underline-offset:3px}
+.obj[open] summary::after{content:"Hide"}
+.lv .bar{height:3px;border-radius:0}
+.meter .t,.gapbar .t{border-radius:0;height:6px}
+.levels{gap:28px}
+.lv{border-top:1px solid var(--rule);padding-top:14px}
+.lv .bar{display:none}
+/* layout fixes */
+.stat .eyebrow{margin:0 0 14px}
+.stat .num{line-height:1.05;margin:0 0 10px;padding-top:.04em}
+.wide{width:auto;left:auto;transform:none;margin:40px 0 44px}
+nav.toc{padding-inline:max(5vw,16px)}
+nav.toc .in{padding:0}
+@media(max-width:820px){.stat{margin-top:12px}}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;min-height:56px;font-size:15px}
+.days .pill{background:none;padding:0;border-radius:0;font:500 12px/1.2 var(--sans);white-space:nowrap}
+.days .p-Automate{color:var(--mute)}.days .p-Guide{color:var(--blue)}.days .p-Challenge{color:var(--red)}
+.days button[aria-pressed=true] .pill{color:var(--onink);box-shadow:none;opacity:.85}
+@media(max-width:600px){.days{gap:4px}.days button{padding:8px 6px;font-size:14px}.days .pill{font-size:10.5px}}
+</style>
+
+</head>
+<body>
+<div id="bar"></div>
+<button id="theme" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tl">Light</span><span class="sw"><i></i></span><span class="tl">Dark</span></button><div id="pop" role="dialog" aria-live="polite"></div>
+<header class="band hero">
+ <div class="wrap">
+  <span class="rule-mark"></span>
+  <p class="eyebrow">Cognitive debt</p>
+  <h1>The Cognitive Debt Behind AI Productivity</h1>
+  <p class="dek">AI is making junior employees faster. Companies need to make sure it is also making them better.</p>
+  <p class="byline">Karen Xu · 23 November 2026 · About a 16-minute read</p>
+  <div class="herogrid">
+   <div class="stat">
+    <p class="eyebrow m">Hidden in plain sight</p>
+    <div class="num">57%</div>
+    <p>of employees hide their AI use and present AI's work as their own</p>
+    <p class="src">KPMG &amp; University of Melbourne, 2025</p>
+    <p class="why">Why care: employees lose skills they'll need. Companies lose the experts they'll need in five years.</p>
+   </div>
+   <div>
+    <div class="ctrls"><p class="eyebrow m" style="margin:0">What it hides</p>
+     <div class="modes" role="group" aria-label="How the junior uses AI">
+      <button id="m-all" data-m="all" aria-pressed="true">AI does the thinking</button>
+      <button id="m-matched" data-m="matched" aria-pressed="false">Matched help</button>
+      <button id="m-none" data-m="none" aria-pressed="false">No AI</button>
+     </div></div>
+    <div class="fig" id="curvebox"><svg id="curve" role="img" aria-label="Debt curve: output with AI compared with skill without AI over 18 months"></svg></div>
+    <div class="legend"><span><i style="background:var(--ink)"></i>Output with AI</span><span><i style="background:var(--red)"></i>Skill without AI</span><span><i style="background:var(--redbg);height:10px"></i>Cognitive debt</span></div>
+    <div class="scrub"><label for="mo">Time using AI</label><input type="range" id="mo" min="0" max="18" step="1" value="12"><output id="mo-out" for="mo"></output></div>
+    <div class="gapbar"><span>Debt at this point</span><div class="t"><i id="gap-i"></i></div></div>
+    <p class="readout" id="readout"></p>
+    <p class="note">Conceptual illustration of the article's argument, not measured data. The 3- and 12-month markers come from the skill-fade studies cited below.</p>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="in"><div class="scroll">
+ <a href="#the-answer-i-didnt-understand" data-part="0">Individual</a>
+ <a href="#from-one-persons-debt-to-the-companys" data-part="1">Business</a>
+ <a href="#a-better-approach-match-the-help-to-the-task" data-part="2">Solution</a>
+ <a href="#the-pushback-and-why-it-doesnt-hold" data-part="3">Measure</a>
+ <a href="#works-cited" data-part="4">Sources</a>
+ <a href="#ai-disclosure" data-part="5">AI disclosure</a>
+</div></div></nav>
+<main class="band">
+<article>
+<h2 id="the-answer-i-didnt-understand">The answer I didn't understand</h2>
+<p>During my internship, I used AI almost every day. I used it to do research, gather inspiration, draft documents, and work through problems much faster than I could on my own, and most of the time my work looked finished. However, there were moments when I accepted a polished answer before I fully understood the problem. Looking back, I am not sure I could have solved some of those problems again without AI.</p>
+<p>This made me realize that a job does not really care whether you are learning; it cares whether the work gets done. In the past, these two went together, because the only way to get the work done was to learn how to do it. Researchers describe what builds up when they separate as <button class="term" data-g="debt" aria-expanded="false">cognitive debt</button>, which is the long-term cost of letting AI do thinking that we would otherwise learn to do ourselves. Like financial debt, it feels free at first, and the cost only shows up later.</p>
+<p>This article is written for engineering, design, and product leaders at medium-to-large tech companies, who are rolling out AI tools and deciding how their newest hires use them. I will explore to what extent AI helps or harms early-career employees by looking at the problem from two sides: the employee who uses AI every day, and the company that depends on that employee growing into an expert. I will argue that how leaders introduce AI to juniors will decide whether they have the experienced people they need in five years. With the right plan, AI can help juniors grow into some of the company's most valuable assets.</p>
+<div class="wide panel" id="selfcheck"><p class="eyebrow">Individual · Self-check</p><h3>Quick self-check: how much cognitive debt are you carrying?</h3><p class="sub">Five statements about your own AI use. A reflection prompt, not a validated test.</p><div id="sc-q"></div><div class="scres" id="sc-r" aria-live="polite"></div><button id="sc-reset">Clear answers</button></div>
+<h2 id="the-productivity-promise">The productivity promise</h2>
+<p>For an early-career employee, the first weeks with AI can feel like a big advantage. A new designer, PM, or engineer can finish tasks faster than some of their more experienced teammates. For the company, the results look just as good. Teams are shipping more work than ever, and some leaders begin to wonder whether they need to hire as many juniors as before.</p>
+<p>It is easy to understand why companies are adopting AI so quickly. <a href="https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/the-state-of-ai-in-2026-on-the-road-to-roi.pdf" target="_blank" rel="noopener">McKinsey's 2026 survey</a> found that 89% of organizations use AI, and <a href="https://www.techspot.com/news/112152-google-ai-now-generates-75-new-code-up.html" target="_blank" rel="noopener">at Google about 75% of new code</a> is now generated by AI and then reviewed by engineers. Furthermore, early research suggested that juniors benefit the most. When a software company gave 5,179 support agents an AI assistant, productivity rose by 14% on average and by 34% for the least experienced workers (<a href="https://doi.org/10.3386/w31161" target="_blank" rel="noopener">Brynjolfsson, Li, and Raymond</a>), and developers using GitHub Copilot completed 26% more tasks (<a href="https://doi.org/10.1287/mnsc.2025.00535" target="_blank" rel="noopener">Cui et al.</a>). However, all of these studies measured how people performed while using AI. None of them looked at what people could do once the AI was taken away.</p>
+<p>Juniors also lean on these tools the most. In a <a href="https://stackoverflow.blog/2026/03/16/domain-expertise-still-wanted-the-latest-trends-in-ai/" target="_blank" rel="noopener">2026 Stack Overflow pulse survey</a>, 68% of early-career developers said they use AI at work every day, compared with 56% of experienced developers. Some companies now expect this. In 2025, Shopify's CEO Tobi Lütke told employees that <a href="https://www.shopify.com/careers/candidate-guide/ai-usage" target="_blank" rel="noopener">"reflexive AI usage is now a baseline expectation,"</a> added AI use to performance reviews, and asked teams to show why AI could not do a job before asking for more people. For a new hire, the message is clear: using AI is part of the job. What is much less clear is who is responsible for making sure they still learn the job itself.</p>
+<h2 id="the-hidden-cost">The hidden cost</h2>
+<p>Using tools to help us think is not new. Psychologists call this <button class="term" data-g="off" aria-expanded="false">cognitive offloading</button> (<a href="https://doi.org/10.1016/j.tics.2016.07.002" target="_blank" rel="noopener">Risko and Gilbert</a>), and we do it every time we use a calculator or GPS. For skills we have already mastered, this is a reasonable trade. The problem begins when a junior offloads the exact thinking their job will depend on later, such as letting AI summarize user research or write the first draft of a PRD. They save time, but they skip the part where they would have figured it out themselves.</p>
+<p>Learning research explains why skipping that part matters. Psychologists Elizabeth and Robert Bjork use the term <button class="term" data-g="dd" aria-expanded="false">desirable difficulties</button> for the kinds of struggle that slow practice down but make learning last, such as testing yourself instead of rereading. Their research also shows that when practice feels easy and goes quickly, people often believe they have learned more than they actually have (<a href="https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf" target="_blank" rel="noopener">Bjork and Bjork</a>). AI is very good at removing difficulty. That is exactly what we want for tasks we have already mastered, but for a junior who is still learning, some of that difficulty is the point.</p>
+<p>One study shows what this costs. In a <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">field experiment</a> with about 1,000 high school students, some practiced math with ChatGPT, some with an AI tutor that gave hints instead of answers, and some without AI. Afterward, everyone took an exam without AI.</p>
+<div class="wide panel"><p class="eyebrow">Individual · Practice vs. exam</p><h3>ChatGPT lifted practice scores 48%, then cut exam scores 17%</h3><p class="sub">Change in scores compared with students who had no AI (about 1,000 high school students)</p><div class="toolbar"><div class="modes" id="bas-t" role="group" aria-label="Which test"><button data-v="p" aria-pressed="true">Practice, with AI</button><button data-v="e" aria-pressed="false">Exam, AI removed</button></div></div><div class="rows" id="bastani"></div><p class="readout" id="bas-r" aria-live="polite"></p><p class="src">Source: <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani et al., PNAS, 2025</a>. Switch between the two tests to see the reversal.</p></div>
+<p>The ChatGPT group performed very well in practice but did worse on the exam than students who never used AI, while the tutor group did not drop (Bastani et al.). This indicates that the problem is not AI itself, but how it is used. Developers show a similar pattern. In a <a href="https://arxiv.org/abs/2601.20245" target="_blank" rel="noopener">randomized experiment</a>, developers who learned a new coding library with AI understood it less and debugged worse, and those who handed the coding entirely to AI learned the least (Shen and Tamkin). However, the same study found that developers who stayed actively engaged while using AI largely kept their learning. What makes this more concerning is that people often cannot tell. In a <a href="https://www.theregister.com/2025/07/11/ai_code_tools_slow_down/" target="_blank" rel="noopener">2025 METR study</a>, experienced developers believed AI had made them about 20% faster, when it had actually slowed them down by 19%.</p>
+<div class="wide panel"><p class="eyebrow">Individual · Feels faster, but isn’t</p><h3>Did AI make experienced developers faster?</h3><p class="sub">Change in task speed with AI, 16 experienced developers, 246 real tasks</p><div class="guess" id="guess"><label for="g-in">Before you look: how do you think AI changed their speed?</label><div class="grow"><input type="range" id="g-in" min="-50" max="50" step="1" value="0"><output id="g-out" for="g-in">No change</output><button id="g-go">Reveal</button></div></div><div class="rows" id="metr"></div><p class="readout" id="g-res" aria-live="polite"></p><p class="src">Source: <a href="https://www.theregister.com/2025/07/11/ai_code_tools_slow_down/" target="_blank" rel="noopener">METR, 2025, randomized study of experienced open-source developers</a></p></div>
+<p>If experienced developers cannot notice the difference, juniors are even less likely to. Not only does the employee fail to notice anything wrong, since their work looks polished, but the company does not notice either. Team dashboards show more designs shipped and tickets closed, but nothing on them measures whether the employee could explain or repeat the work.</p>
+<h2 id="how-fast-skills-fade">How fast skills fade</h2>
+<p>Skills can fade more quickly than we expect. In a 2025 <em>Lancet Gastroenterology &amp; Hepatology</em> study, 19 experienced doctors began using AI to help spot precancerous growths during colonoscopies. After only three months, their detection rate without AI dropped from 28.4% to 22.4% (<a href="https://gi.org/journals-publications/ebgi/zhou_sep2025/" target="_blank" rel="noopener">Budzyń et al.</a>). Over longer periods, the loss grows, and a large review of skill decay research found that after more than a year without practice, the drop in performance was large (<a href="https://www.gwern.net/doc/psychology/spaced-repetition/1998-arthur.pdf" target="_blank" rel="noopener">Arthur et al.</a>). Aviation learned this lesson earlier. An <a href="https://www.avweb.com/news/report-automation-erodes-pilot-skills/" target="_blank" rel="noopener">FAA study</a> linked pilots' over-reliance on autopilot to about 60% of the accidents it reviewed, and airlines responded by having pilots fly by hand more often.</p>
+<div class="wide panel"><p class="eyebrow">Individual · Fades fast</p><h3>Three months with AI, and detection without it dropped</h3><p class="sub">Adenoma detection rate of 19 experienced doctors in colonoscopies done without AI</p><div class="big">28.4% → 22.4%</div><div class="dumb" data-lo="15" data-hi="35" data-a="28.4" data-b="22.4" data-la="Before AI: 28.4%" data-lb="After 3 months: 22.4%"></div><p class="src">Source: <a href="https://gi.org/journals-publications/ebgi/zhou_sep2025/" target="_blank" rel="noopener">Budzyń et al., Lancet Gastroenterology &amp; Hepatology, 2025</a></p></div>
+<p>These are experts losing skills they already had. Early-career employees face a different risk, since they may never build those skills at all. For a business, this creates a clear threshold. Within about three months, which is shorter than a typical yearly performance review, skills can start to slip while output still looks strong. After about a year, the gap becomes much harder to fix, and this is often when companies expect juniors to take on more responsibility. Past this point, relying on AI to fill the gap is no longer saving money. It is only delaying a larger cost.</p>
+<p>This also matters for companies like Google. If three-quarters of new code is written by AI, a large part of an engineer's job becomes reviewing it, and reviewing is exactly the kind of skill that fades without practice. Thus, a company that depends on human review may be relying on skills it is slowly losing.</p>
+<h2 id="from-one-persons-debt-to-the-companys">From one person's debt to the company's</h2>
+<p>The gap often appears at the worst time. When a launch goes badly or a system breaks, the junior may be asked to explain their work and struggle to do so. For the company, the cost is much larger than one mistake. A senior employee has to be pulled in, the fix can take weeks, and the junior who seemed ready for more responsibility is not.</p>
+<p>Across a whole team, this becomes a business problem in three ways. First, it is invisible, since no dashboard shows whether people could do the work again. Second, it adds up, as teams slowly lose their shared understanding of how their systems work. Software researcher Margaret-Anne Storey describes cognitive debt as <a href="https://arxiv.org/abs/2603.22106" target="_blank" rel="noopener">"the erosion of shared understanding"</a> across a team. Third, it empties the pipeline. A <a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/" target="_blank" rel="noopener">2025 Stanford study of payroll data</a> found that employment for software developers aged 22 to 25 fell by nearly 20% from its late-2022 peak, while older workers in the same jobs held steady. This indicates that AI may already be replacing the junior roles that would have produced a company's future experts.</p>
+<p>The picture has not improved since. When the same researchers <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">updated their study in August 2026</a>, employment for 22- to 25-year-olds in the most AI-exposed jobs was about 19% below where it would have been had it kept pace with their peers in less-exposed jobs, and the gap had widened steadily since they first reported it. Most of it came from companies hiring fewer young people rather than from layoffs. The authors also noticed a revealing pattern: young workers lost ground in jobs built on <button class="term" data-g="cod" aria-expanded="false">codified knowledge</button>, the kind written down in textbooks and documents, while experienced workers gained ground in jobs built on <button class="term" data-g="tacit" aria-expanded="false">tacit knowledge</button> learned through practice and mentorship. The study describes a trend and does not prove that AI is the cause, but it points to the same problem. Tacit knowledge is exactly what juniors build by doing the hard parts of the work themselves.</p>
+<div class="wide panel"><p class="eyebrow">Business · The pipeline</p><h3>The employment gap for young workers keeps widening</h3><p class="sub">Employment of 22- to 25-year-olds in the most AI-exposed jobs, compared with where it would be at the pace of peers in less-exposed jobs</p><div class="big">15% → 19%</div><div class="dumb" data-lo="0" data-hi="25" data-a="15" data-b="19" data-la="July 2025 data: 15%" data-lb="June 2026 data: 19%"></div><p class="src">Source: <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Brynjolfsson, Chandar &amp; Chen, Stanford Digital Economy Lab, August 2026 update</a>. Descriptive, not a causal estimate.</p></div>
+<p>The real danger is when companies stop developing juniors and expect to hire experienced people from outside instead. This is expensive. According to <a href="https://www.shrm.org/topics-tools/news/talent-acquisition/real-costs-recruitment" target="_blank" rel="noopener">SHRM</a>, the average cost per hire is nearly $4,700, and <a href="https://www.td.org/content/td-magazine/corporate-learning-keeps-holding-strong" target="_blank" rel="noopener">ATD</a> found that companies spent about $1,296 per employee on learning in a single year. <a href="https://www.staffcircle.com/blogs/why-is-employee-retention-important/" target="_blank" rel="noopener">Gallup</a> estimates that replacing an employee costs one-half to two times their salary, and a <a href="https://www.hrreview.co.uk/hr-news/recruitment/it-costs-over-30k-to-replace-a-staff-member" target="_blank" rel="noopener">UK study by Oxford Economics</a> found that new hires take an average of 28 weeks to reach full productivity. For companies with high turnover, these costs repeat every time someone leaves, which makes this cycle unsustainable in the long run. Conversely, companies that treat juniors as assets worth investing in gain employees who become more valuable each year, since they can catch AI's mistakes, solve the problems it cannot, and eventually train the next generation.</p>
+<div class="wide panel"><p class="eyebrow">Business · The cost of replacing</p><h3>What replacing juniors costs instead of developing them</h3><p class="sub">Built from the figures cited above. The starting values are examples; change them to match a team.</p>
+<div class="calc"><div><label for="salary">Junior salary (USD per year)</label><input id="salary" type="number" inputmode="numeric" min="0" step="1000" value="95000"><label for="leavers">Juniors replaced per year</label><input id="leavers" type="number" inputmode="numeric" min="0" max="500" value="3"><br><button id="c-reset">Reset</button></div>
+<div class="res"><p style="margin:0">Replacing <span id="c-n"></span> could cost</p><div class="big" id="c-range"></div><table><tbody>
+<tr><td>Low estimate (Gallup, half a salary each)</td><td id="c-low"></td></tr>
+<tr><td>High estimate (Gallup, two salaries each)</td><td id="c-high"></td></tr>
+<tr><td>Recruiting alone (SHRM, about $4,700 per hire)</td><td id="c-hire"></td></tr>
+<tr><td>Ramp-up before full productivity (Oxford Economics, 28 weeks each)</td><td id="c-weeks"></td></tr>
+<tr><td>One replacement, in years of average learning spend per employee (ATD, $1,296)</td><td id="c-years"></td></tr></tbody></table></div></div>
+<p class="src">Gallup's range covers replacing any employee and already includes recruiting; the SHRM line shows how much of it is hiring alone.</p></div>
+<h2 id="where-employees-and-companies-agree-and-where-they-dont">Where employees and companies agree, and where they don't</h2>
+<p>Employees and companies want the same outcome, which is juniors who grow into skilled experts. The conflict is mostly about time, since companies want work done quickly and learning takes longer. Juniors are also judged on what they deliver, so they have every reason to lean on AI. In <a href="https://devopsdigest.com/developers-positive-about-ai-trust-remains-conditional" target="_blank" rel="noopener">Stack Overflow's 2026 survey</a>, only 24% of developers said their employer had published approved tools or official AI guidance, while about 30% said AI use at work was simply left up to the individual. As a result, whether a junior learns or simply relies on AI comes down mostly to luck, which is something companies have the power to change.</p>
+<h2 id="a-better-approach-match-the-help-to-the-task">A better approach: match the help to the task</h2>
+<p>I am not arguing for less AI. The research suggests that <em>how</em> AI helps matters more than <em>whether</em> people use it. In a <a href="https://www.sciencedirect.com/science/article/abs/pii/S0306457326004371" target="_blank" rel="noopener">recent study of 130 beginners</a>, an AI that gave direct answers helped most in the moment but built the least skill, while one that gave feedback on people's own decisions helped them improve (Ding et al.). Building on a framework by <a href="https://doi.org/10.34257/GJCSTG257948" target="_blank" rel="noopener">Khaled EL Tannir</a>, I propose sorting tasks into three levels based on how much they teach.</p>
+<div class="wide panel"><p class="eyebrow">Solution · Three levels</p><h3>Match AI help to the task</h3><p class="sub">Three levels of AI help, adapted from EL Tannir (2026)</p><div class="levels">
+<div class="lv lv-a"><h4>Automate</h4><i class="bar"></i><p class="how">AI does it → you check</p><dl><dt>When</dt><dd>Little to learn</dd><dt>Examples</dt><dd>Boilerplate code, resizing design assets, meeting notes</dd></dl></div>
+<div class="lv lv-g"><h4>Guide</h4><i class="bar"></i><p class="how">AI hints → you do it</p><dl><dt>When</dt><dd>Still learning the skill</dd><dt>Examples</dt><dd>Debugging, synthesizing user research, writing a first PRD</dd></dl></div>
+<div class="lv lv-c"><h4>Challenge</h4><i class="bar"></i><p class="how">You go first → AI critiques</p><dl><dt>When</dt><dd>A decision you must own</dd><dt>Examples</dt><dd>Design direction, product trade-offs, system architecture</dd></dl></div>
+</div><div class="spectrum"><span>Teaches little</span><span>Builds judgment the person must own</span></div></div>
+<p><strong>Automate:</strong> Tasks that are repetitive, teach little, and have mistakes that are easy to spot. AI does the work and the person checks the result. Examples include generating boilerplate code, resizing design assets, and turning a meeting recording into notes. A simple test is to ask whether the person would lose an important skill if AI did this task forever. If not, the task can be automated.</p>
+<p><strong>Guide:</strong> Tasks that build a skill the person is still learning. Here the struggle is part of the learning, so AI should act like a mentor. It asks questions, gives hints, and gives feedback on the person's own draft, but does not give the finished answer. Examples include debugging a failing test, turning user interviews into themes, and writing a first PRD. This is similar to the AI tutor in the math study, which explains why that group's scores held up.</p>
+<p><strong>Challenge:</strong> Decisions that need judgment the person must own, where a wrong call is costly. The person thinks it through and writes down their own answer first, and only then uses AI to point out weaknesses or argue the other side. Examples include choosing a design direction, deciding which feature to cut, and picking a system architecture. Going first matters, because once someone has seen AI's answer, it is much harder to form their own.</p>
+<p>These labels change as people grow. Debugging may be a Guide task for a new engineer but an Automate task for a senior one. For the employee, this approach builds skills that let them explain their work when it is questioned. For the company, it means managers know which skills their juniors actually have, and the team has people ready to take on more responsibility.</p>
+<div class="wide panel"><p class="eyebrow">Solution · Try it</p><h3>Try it: sort these nine tasks</h3><p class="sub">Pick a level for each task, then switch to a senior engineer and see which answer changes.</p><div class="toolbar"><div class="modes" id="roles" role="group" aria-label="Who is doing the task"><button data-r="new" aria-pressed="true">New hire</button><button data-r="senior" aria-pressed="false">Senior engineer</button></div><button id="s-reset">Start over</button><span class="score" id="score" aria-live="polite"></span></div><div class="tasks" id="tasks"></div></div>
+<h2 id="what-this-looks-like-in-a-real-week">What this looks like in a real week</h2>
+<p>To make the levels concrete, imagine a product manager three months into her first job. Here is how one ordinary week could be sorted.</p>
+<div class="wide panel"><p class="eyebrow">Solution · One week</p><h3>One junior PM's week, sorted by level</h3><p class="sub">Illustrative example. Pick a day, then compare with letting AI do all five days.</p><div class="toolbar"><div class="modes" id="plans" role="group" aria-label="Approach"><button data-p="matched" aria-pressed="true">Matched help</button><button data-p="all" aria-pressed="false">AI does all five days</button></div></div><div class="days" id="days" aria-label="Day"></div><div class="weekgrid"><div class="daycard" id="daycard" aria-live="polite"></div><div class="meters" id="meters"></div></div></div>
+<p>On Monday, she has to turn a one-hour stakeholder meeting into notes and action items. This is an Automate task. She already knows how to take notes, and a mistake is easy to catch when she reads the summary. AI writes the notes, and she spends five minutes checking that the owners and deadlines are right.</p>
+<p>On Tuesday, she runs four user interviews and needs to find themes. This is a Guide task, because making sense of user research is one of the core skills of her job. Instead of pasting the transcripts and asking for themes, she sorts the quotes herself and then asks AI which quotes she may have grouped too quickly, or which pattern she might be missing. The work takes longer, but the themes are hers, and she can defend them when a designer asks where they came from.</p>
+<p>On Wednesday, she writes the first draft of a PRD. This is also a Guide task. She writes the problem statement and success metrics on her own and then asks AI to point out vague requirements and missing edge cases, without rewriting the document for her.</p>
+<p>On Thursday, her team has to decide whether to cut a feature to make the launch date. This is a Challenge task. Before opening any AI tool, she writes a short paragraph with her recommendation and her reasons. Then she asks AI to argue the other side. If the counterargument changes her mind, she can explain why, and if it does not, her reasoning is now stronger. On Friday, she formats release notes and updates the project tracker, which are Automate tasks again.</p>
+<p>By the end of the week, AI has saved her hours on the tasks that teach little, and she has still practiced the three skills her manager will judge her on: understanding users, writing clear requirements, and making trade-offs. If she had let AI do all five days, her output might have looked the same, but only one version of her would be ready for a bigger role next year.</p>
+<h2 id="what-leaders-can-do">What leaders can do</h2>
+<ul>
+<li><p><strong>Set the defaults.</strong> Configure AI tools to give hints instead of finished answers for Guide tasks, so the better option is also the easier one. The tools already exist. ChatGPT added a <a href="https://openai.com/index/chatgpt-study-mode/" target="_blank" rel="noopener">study mode</a> in 2025 that guides users step by step instead of giving quick answers, and Anthropic's Claude Code has a <a href="https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471/" target="_blank" rel="noopener">learning style</a> that leaves key pieces of code for the developer to write and then reviews them. Companies can make modes like these the default for new hires.</p></li>
+<li><p><strong>Label the work.</strong> Tell juniors which level each task is, so they know when it is acceptable to take more time. This can be as simple as one line in a ticket or project brief, such as "Guide: try it yourself first."</p></li>
+<li><p><strong>Ask for the reasoning.</strong> In code reviews, design critiques, and PRD reviews, ask juniors to explain why their solution works. If they cannot, AI likely did the thinking. This should feel like a normal part of review, not a test designed to catch people.</p></li>
+<li><p><strong>Practice without AI.</strong> Now and then, have juniors solve problems without AI, the way pilots still practice flying by hand. Even a short session, such as fixing a small bug or sketching a user flow on paper, shows both the junior and the manager where the gaps are.</p></li>
+<li><p><strong>Measure learning, not just output.</strong> Track how people handle unfamiliar problems, and include it in promotion decisions.</p></li>
+</ul>
+<div class="wide panel"><p class="eyebrow">Measure · Your team</p><h3>Score your team</h3><p class="sub">Tick what your team already does. Your answers stay in this browser.</p><div class="checks" id="lead"></div><div class="meter big-m"><span id="lead-n"></span><span class="s" id="lead-m"></span><div class="t"><i id="lead-bar"></i></div></div></div>
+<h2 id="when-the-rules-are-not-enough">When the rules are not enough</h2>
+<p>Even with a clear plan, much of the responsibility still falls on the individual, and telling employees not to use AI rarely works. In <a href="https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/" target="_blank" rel="noopener">Microsoft and LinkedIn's 2024 Work Trend Index</a>, 78% of AI users said they bring their own AI tools to work. <a href="https://kpmg.com/mt/en/home/media/press-releases/2025/05/global-study-reveals-tension-between-ai-benefits-and-risks-and-highlights-a-governance-gap.html" target="_blank" rel="noopener">A 2025 study by KPMG and the University of Melbourne</a> found that 57% of employees hide their AI use and present AI work as their own (Gillespie et al.). In this situation, it is clear that banning AI does not stop people from using it, but only makes their use harder to see.</p>
+<p>For this reason, companies should focus less on whether employees use AI and more on rewarding the right kind of use. If juniors are not punished for being open about AI, managers can help them decide which level a task should have been. When reviews and promotions reward what AI cannot fake, such as explaining reasoning and handling new problems, employees have their own reason to learn even when no one is watching. Individuals also need to see that the skills they build stay with them when they change teams or companies, while the time AI saves them does not.</p>
+<h2 id="what-juniors-can-do-for-themselves">What juniors can do for themselves</h2>
+<p>Even if a company does none of this, juniors can still protect their own learning. These are three habits I wish I had followed during my internship.</p>
+<p><strong>Try before you ask.</strong> Before asking AI, spend a few minutes writing down your own approach, even if it is rough. This gives you something to compare with the AI's answer, so you notice what you missed instead of simply copying it.</p>
+<p><strong>Ask for a hint, not the answer.</strong> ChatGPT and Claude both now have modes built for learning, and a simple prompt such as "don't solve this, tell me where to look" works in almost any tool.</p>
+<p><strong>Explain it back.</strong> Before using an AI answer, explain it in your own words, out loud or in a short note, as if a manager just asked you why. If you cannot, you have found the part you still need to learn.</p>
+<p>None of these habits takes much time, but each one turns a moment of offloading into a moment of practice.</p>
+<div class="wide panel"><p class="eyebrow">Solution · Your habits</p><h3>Pick a habit for this week</h3><p class="sub">Choose the ones you will try, then copy them into your notes.</p><div class="checks" id="hab"></div><pre class="plan" id="hab-plan"></pre><button id="hab-copy">Copy my plan</button> <span class="note" id="hab-msg" aria-live="polite"></span></div>
+<h2 id="the-pushback-and-why-it-doesnt-hold">The pushback, and why it doesn't hold</h2>
+<p class="note">Open each objection to read the response.</p>
+<div class="objs">
+<details class="obj"><summary><span>Objection</span>"AI will keep improving, so juniors won't need these skills."</summary><p>Someone still needs to check its work. Even at Google, AI-written code is reviewed by engineers, and consultants who trusted AI on a task it handled poorly were 19 percentage points less likely to get the right answer (<a href="https://papers.ssrn.com/abstract=4573321" target="_blank" rel="noopener">Dell'Acqua et al.</a>).</p></details>
+<details class="obj"><summary><span>Objection</span>"Guided AI slows people down."</summary><p>The speed gains are often smaller than they feel. A <a href="https://techradar.com/pro/generative-ai-isnt-biting-into-wages-replacing-workers-or-saving-time-economists-say" target="_blank" rel="noopener">study of about 25,000 workers in Denmark</a> found that AI chatbots saved only 2.8% of their work time (Humlum and Vestergaard).</p></details>
+<details class="obj"><summary><span>Objection</span>"Using AI well is the new skill, so juniors should practice that instead."</summary><p>I agree that it is a skill, and Shopify's own memo describes it as one that takes real effort to learn. However, using AI well depends on knowing when its answer is wrong, and that takes the same knowledge this article is about. In the Harvard study, even highly skilled consultants could not easily tell which tasks AI handled poorly.</p></details>
+<details class="obj"><summary><span>Objection</span>"The evidence is mostly from students."</summary><p>This is the biggest limitation of my argument, since no study has followed professionals for years. However, the doctors lost skill within three months, which I believe is reason enough to start measuring learning now.</p></details>
+</div>
+<h2 id="from-cognitive-debt-to-cognitive-development">From cognitive debt to cognitive development</h2>
+<p>I do not regret using AI during my internship. What I regret are the few times I let it do the part of the work I was supposed to learn. What I needed was not less AI, but someone to tell me which parts of the work were mine to learn, and I think most junior employees are in the same position.</p>
+<p>Companies that focus only on output will build up cognitive debt they may not notice until they need the missing skills. In contrast, companies that design for learning can turn it into cognitive development. AI can help juniors perform like experts sooner, but the companies that benefit most will be the ones that make sure it also helps them become experts.</p>
+<div class="wide panel" id="quiz"><p class="eyebrow">Measure · Quiz</p><h3>Check what stuck</h3><p class="sub">Five questions from the article. Pick an answer to see why.</p><div id="qz"></div><p class="readout" id="qz-s" aria-live="polite"></p><button id="qz-reset">Try again</button></div>
+</article>
+</main>
+<section class="band" style="background:var(--paper);border-top:1px solid var(--rule)">
+ <div class="refs" id="works-cited">
+  <h2>Works Cited</h2>
+
+<p>Arthur, W., Jr., Bennett, W., Jr., Stanush, P. L., &amp; McNelly, T. L. (1998). Factors that influence skill decay and retention: A quantitative review and analysis. <em>Human Performance, 11</em>(1), 57–101. <a href="https://www.gwern.net/doc/psychology/spaced-repetition/1998-arthur.pdf" target="_blank" rel="noopener">Gwern PDF</a></p>
+<p>Association for Talent Development (2018). Corporate learning keeps holding strong (2018 State of the Industry). <em>TD Magazine</em>. <a href="https://www.td.org/content/td-magazine/corporate-learning-keeps-holding-strong" target="_blank" rel="noopener">td.org</a></p>
+<p>Bastani, H., et al. (2025). Generative AI without guardrails can harm learning. <em>PNAS</em>. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">doi.org/10.1073/pnas.2422633122</a></p>
+<p>Becker, J., Rush, N., Barnes, B., &amp; Rein, D. (2025). METR study of AI and experienced open-source developers. <a href="https://www.theregister.com/2025/07/11/ai_code_tools_slow_down/" target="_blank" rel="noopener">Coverage in The Register</a></p>
+<p>Bjork, E. L., &amp; Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In <em>Psychology and the Real World</em> (pp. 56–64). Worth Publishers. <a href="https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf" target="_blank" rel="noopener">PDF</a></p>
+<p>Brynjolfsson, E., Chandar, B., &amp; Chen, R. (2025; revised 2026). Canaries in the coal mine? Six facts about the recent employment effects of artificial intelligence. Stanford Digital Economy Lab. <a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/" target="_blank" rel="noopener">Paper</a> · <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">August 2026 update</a></p>
+<p>Brynjolfsson, E., Li, D., &amp; Raymond, L. R. (2023). Generative AI at work. NBER. <a href="https://doi.org/10.3386/w31161" target="_blank" rel="noopener">doi.org/10.3386/w31161</a></p>
+<p>Budzyń, K., et al. (2025). Endoscopist deskilling after exposure to AI in colonoscopy. <em>Lancet Gastroenterology &amp; Hepatology</em>. <a href="https://gi.org/journals-publications/ebgi/zhou_sep2025/" target="_blank" rel="noopener">ACG summary</a></p>
+<p>Cui, Z. K., et al. (2025). The effects of generative AI on high-skilled work. <em>Management Science</em>. <a href="https://doi.org/10.1287/mnsc.2025.00535" target="_blank" rel="noopener">doi.org/10.1287/mnsc.2025.00535</a></p>
+<p>Dell'Acqua, F., et al. (2023). Navigating the jagged technological frontier: Field experimental evidence of the effects of AI on knowledge worker productivity and quality. Harvard Business School Working Paper 24-013. <a href="https://papers.ssrn.com/abstract=4573321" target="_blank" rel="noopener">SSRN</a></p>
+<p>DEVOPSdigest (2026). Developers positive about AI, trust remains conditional [Coverage of the Stack Overflow 2026 Developer Survey]. <a href="https://devopsdigest.com/developers-positive-about-ai-trust-remains-conditional" target="_blank" rel="noopener">devopsdigest.com</a></p>
+<p>Ding, H., Shen, Y., Chen, J., &amp; Wang, P. (2027). More vs. less cognitive offloading from AI assistants: Impacts on novices' collaborative performance and skill development. <em>Information Processing &amp; Management, 64</em>(1), 105046. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0306457326004371" target="_blank" rel="noopener">ScienceDirect</a></p>
+<p>Donovan, R. (2026). The results of the 2026 Developer Survey are here. Stack Overflow. <a href="https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/" target="_blank" rel="noopener">stackoverflow.blog</a></p>
+<p>EL Tannir, K. (2026). Does artificial intelligence make you stupid? <em>Global Journal of Computer Science and Technology</em>. <a href="https://doi.org/10.34257/GJCSTG257948" target="_blank" rel="noopener">doi.org/10.34257/GJCSTG257948</a></p>
+<p>Engadget (2025). Anthropic brings Claude's learning mode to regular users and devs. <a href="https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471/" target="_blank" rel="noopener">engadget.com</a></p>
+<p>FAA study on automation and pilot skills (2010). <a href="https://www.avweb.com/news/report-automation-erodes-pilot-skills/" target="_blank" rel="noopener">Coverage in AVweb</a></p>
+<p>Gallup. Cost of replacing an employee. <a href="https://www.staffcircle.com/blogs/why-is-employee-retention-important/" target="_blank" rel="noopener">Cited via StaffCircle</a></p>
+<p>Gillespie, N., et al. (2025). Trust, attitudes and use of artificial intelligence: A global study 2025. University of Melbourne and KPMG. <a href="https://kpmg.com/mt/en/home/media/press-releases/2025/05/global-study-reveals-tension-between-ai-benefits-and-risks-and-highlights-a-governance-gap.html" target="_blank" rel="noopener">KPMG press release</a></p>
+<p>Jacobs, S. (2026). Google says AI now generates 75% of its new code, up from 25% in 2024. TechSpot. <a href="https://www.techspot.com/news/112152-google-ai-now-generates-75-new-code-up.html" target="_blank" rel="noopener">techspot.com</a></p>
+<p>Humlum, A., &amp; Vestergaard, E. (2025). Large language models, small labor market effects. <a href="https://techradar.com/pro/generative-ai-isnt-biting-into-wages-replacing-workers-or-saving-time-economists-say" target="_blank" rel="noopener">Coverage in TechRadar</a></p>
+<p>Lütke, T. (2025). Reflexive AI usage is now a baseline expectation at Shopify [Internal memo, published by Shopify]. <a href="https://www.shopify.com/careers/candidate-guide/ai-usage" target="_blank" rel="noopener">shopify.com</a></p>
+<p>Microsoft &amp; LinkedIn (2024). AI at work is here. Now comes the hard part (2024 Work Trend Index). <a href="https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/" target="_blank" rel="noopener">Microsoft blog</a></p>
+<p>Navarra, K. (2022). The real costs of recruitment. SHRM. <a href="https://www.shrm.org/topics-tools/news/talent-acquisition/real-costs-recruitment" target="_blank" rel="noopener">shrm.org</a></p>
+<p>OpenAI (2025, July 29). Introducing study mode. <a href="https://openai.com/index/chatgpt-study-mode/" target="_blank" rel="noopener">openai.com</a></p>
+<p>Oxford Economics (2014). The cost of brain drain, for Unum. <a href="https://www.hrreview.co.uk/hr-news/recruitment/it-costs-over-30k-to-replace-a-staff-member" target="_blank" rel="noopener">Coverage in HRreview</a></p>
+<p>Risko, E. F., &amp; Gilbert, S. J. (2016). Cognitive offloading. <em>Trends in Cognitive Sciences</em>. <a href="https://doi.org/10.1016/j.tics.2016.07.002" target="_blank" rel="noopener">doi.org/10.1016/j.tics.2016.07.002</a></p>
+<p>Shen, J. H., &amp; Tamkin, A. (2026). How AI impacts skill formation. arXiv:2601.20245. <a href="https://arxiv.org/abs/2601.20245" target="_blank" rel="noopener">arXiv</a></p>
+<p>Stack Overflow (2026). Domain expertise still wanted: The latest trends in AI. Stack Overflow Blog. <a href="https://stackoverflow.blog/2026/03/16/domain-expertise-still-wanted-the-latest-trends-in-ai/" target="_blank" rel="noopener">stackoverflow.blog</a></p>
+<p>Storey, M.-A. (2026). From technical debt to cognitive and intent debt: Rethinking software health in the age of AI. arXiv:2603.22106. <a href="https://arxiv.org/abs/2603.22106" target="_blank" rel="noopener">arXiv</a></p>
+<p>Tinkoff, D., et al. (2026). The state of AI in 2026. McKinsey &amp; Company. <a href="https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/the-state-of-ai-in-2026-on-the-road-to-roi.pdf" target="_blank" rel="noopener">PDF</a></p>
+
+ </div>
+</section>
+<section class="band">
+ <div class="discl" id="ai-disclosure">
+  <h2>AI use disclosure</h2>
+
+<p>I used ChatGPT and Claude throughout the research and writing process for my article. I mainly used AI to brainstorm ideas, find relevant academic studies and industry reports, organize research sources, and improve the clarity of my writing.</p>
+<p>During the research stage, AI helped me explore different perspectives on cognitive debt, particularly the relationship between short-term productivity and long-term skill development. I also used it to identify relevant studies and organize the evidence into themes.</p>
+<p>During the writing stage, I used AI to clean up grammar, sentence structure, transitions, and readability. I reviewed the suggested edits and decided what to keep or change. In the final stage, I used Claude to check my sources and links and to draft additional sections, which I reviewed and edited before submitting.</p>
+
+  <details>
+   <summary>Full prompt and response history (10 steps)</summary>
+
+<h2 id="brainstorming-article-ideas">1. Brainstorming Article Ideas</h2>
+<p><strong>Prompt:</strong></p>
+<p>"I'm writing an article about cognitive debt behind AI productivity. I want to explore whether AI makes people more productive in the short term but affects their ability to develop skills in the long term. What are some interesting angles I could focus on, especially in technology companies?"</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI suggested exploring the trade-off between short-term productivity and long-term learning, how AI dependence affects junior employees, and how companies may unintentionally create cognitive debt by focusing too heavily on immediate output.</p>
+<p><strong>How I used it:</strong></p>
+<p>I decided to focus on early-career employees and how AI affects both individual skill development and companies' long-term capabilities.</p>
+<h2 id="developing-the-central-argument">2. Developing the Central Argument</h2>
+<p><strong>Prompt:</strong></p>
+<p>"I want to analyze cognitive debt from two perspectives: employees who use AI to finish work faster and companies that benefit from higher productivity. How are their incentives different, and what long-term problems might this create?"</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI explained that employees are motivated to use AI to work efficiently, while companies benefit from increased productivity. However, both depend on employees developing independent problem-solving skills over time. Prioritizing immediate results could create a shortage of experienced workers in the future.</p>
+<p><strong>How I used it:</strong></p>
+<p>I developed my argument around cognitive debt as both an individual and an organizational problem.</p>
+<h2 id="finding-research-sources">3. Finding Research Sources</h2>
+<p><strong>Prompt:</strong></p>
+<p>"Find credible academic studies and industry reports about AI productivity, cognitive offloading, skill decay, and the effects of AI on learning. Include research comparing performance with and without AI, especially for students, developers, and employees."</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI identified potentially relevant research, including:</p>
+<ul>
+<li><p>Risko and Gilbert (2016), <em>Cognitive Offloading</em>.</p></li>
+<li><p>Bastani et al. (2025), <em>Generative AI Without Guardrails Can Harm Learning</em>.</p></li>
+<li><p>Brynjolfsson, Li, and Raymond (2023), <em>Generative AI at Work</em>.</p></li>
+<li><p>Arthur et al. (1998), <em>Factors That Influence Skill Decay and Retention</em>.</p></li>
+<li><p>Research from METR examining AI-assisted developer productivity.</p></li>
+</ul>
+<p><strong>How I used it:</strong></p>
+<p>I used these studies as starting points for investigating how AI affects productivity and learning. Relevant sources were incorporated into my article and reference list.</p>
+<h2 id="organizing-research-sources">4. Organizing Research Sources</h2>
+<p><strong>Prompt:</strong></p>
+<p>"I have collected research about AI productivity, cognitive offloading, learning outcomes, skill decay, and employee development. Help me organize these sources into categories and suggest a logical order for presenting the evidence in my article."</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI suggested grouping the research into four categories:</p>
+<ol type="1">
+<li><p>AI productivity and efficiency.</p></li>
+<li><p>Cognitive offloading and learning.</p></li>
+<li><p>Skill development and retention.</p></li>
+<li><p>Organizational consequences and employee training.</p></li>
+</ol>
+<p>It also suggested moving from the productivity benefits of AI to its potential long-term risks, followed by possible solutions.</p>
+<p><strong>How I used it:</strong></p>
+<p>I used these themes to organize the research and build a logical progression between sections.</p>
+<h2 id="exploring-solutions">5. Exploring Solutions</h2>
+<p><strong>Prompt:</strong></p>
+<p>"What practical steps can technology companies take to prevent cognitive debt among junior employees without limiting the productivity benefits of AI? Consider repetitive tasks, skill-building activities, and decisions requiring human judgment."</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI suggested allowing automation for repetitive tasks, using AI as a tutor for skill-building activities, and encouraging independent reasoning for complex decisions. It also suggested assessing employees' understanding rather than measuring output alone.</p>
+<p><strong>How I used it:</strong></p>
+<p>I incorporated these ideas into my discussion of organizational responsibility and developed the Automate, Guide, and Challenge framework presented in my article.</p>
+<h2 id="developing-the-introduction">6. Developing the Introduction</h2>
+<p><strong>Prompt:</strong></p>
+<p>"I want to open my article with the question of whether AI actually makes us better at our jobs or simply helps us finish work faster. How can I explain cognitive debt in simple language and connect it to early-career employees?"</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI suggested starting with a relatable workplace experience, explaining cognitive debt in everyday language, and connecting the concept to junior employees who are still developing professional skills.</p>
+<p><strong>How I used it:</strong></p>
+<p>I used my internship experience as the opening of the article to explain why this issue matters to me personally.</p>
+<h2 id="organizing-references">7. Organizing References</h2>
+<p><strong>Prompt:</strong></p>
+<p>"Help me organize the academic papers and industry reports I collected for my cognitive debt article. Group sources by topic, identify which studies support AI productivity benefits and which raise concerns about learning and skill development, and help me keep track of author names and publication years."</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI recommended organizing sources by research topic and keeping consistent citation information, including authors, publication dates, titles, and publishers. It also suggested distinguishing research on productivity improvements from evidence about learning and skill retention.</p>
+<p><strong>How I used it:</strong></p>
+<p>I used this organization to manage my references and connect research findings to the relevant sections of the article.</p>
+<h2 id="writing-cleanup-and-editing">8. Writing Cleanup and Editing</h2>
+<p><strong>Prompt:</strong></p>
+<p>"I have written a draft of my article about cognitive debt and AI productivity. Help me clean up my writing so it is clearer, more concise, and easier to follow. Keep my original ideas, arguments, and writing style. Avoid overly academic language. Focus on improving sentence structure, grammar, transitions, and readability without changing the meaning."</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>AI suggested simplifying long sentences, removing repetitive phrases, improving transitions, and making the language more direct. The suggestions focused on readability while maintaining the original argument.</p>
+<p><strong>How I used it:</strong></p>
+<p>I used ChatGPT and Claude to polish parts of my writing. I reviewed the suggested changes and revised the language to improve clarity and flow while maintaining my intended meaning.</p>
+<h2 id="final-quality-pass-and-expansion">9. Final Quality Pass and Expansion</h2>
+<p><strong>Prompt:</strong></p>
+<p>[Uploaded Draft 4 of this article and my technical framework draft, with no other instructions.] Then: "Please upload your final article. Remember to check formatting, links, grammar, citations, etc., as a final quality pass. Reminder, the article must be 3500 words minimum (we recommend you not exceed 5000 words as that is the minimum for a long-form article), be formatted for digital consumption, contain images and references, (potentially) contain hyperlinks to relevant supportive material. In addition if you used AI tools you must include process and transparency in prompts and results."</p>
+<p><strong>AI Response (summary):</strong></p>
+<p>Claude first reviewed the draft and pointed out three grammar errors, statistics without in-text citations, and an inconsistent publication year for one study. When I confirmed that the 3,500-word minimum applied to the article body, it checked the links and key statistics against their sources, corrected the ATD training figure and a quotation from Storey that it could not verify, and replaced a secondary summary link with the original Stanford paper. It then drafted new material to bring the body above 3,500 words: evidence on how much juniors use AI, research on desirable difficulties, the August 2026 update to the Stanford study, a week-long example of the Automate, Guide, and Challenge framework with a new figure, a section on habits juniors can build themselves, and one more counterargument. It also added in-text hyperlinks so readers can open each source directly.</p>
+<p><strong>How I used it:</strong></p>
+<p>I reviewed each correction and new section, kept what matched my argument and my own experience, and edited the wording to match my voice. The new sources were added to the Works Cited.</p>
+<h2>10. Interactive Website Version</h2>
+<p><strong>Prompt:</strong></p><p>"can we try to make this into a interactive website"</p>
+<p><strong>AI Response (summary):</strong></p><p>Claude turned the final article into this web page. The article text and sources are the same as in the submitted document. Claude rebuilt the four figures as interactive graphics and added a conceptual "debt curve" with a month slider, a reader self-check, a guess-then-reveal version of the METR result, pop-up definitions for key terms, a task-sorting exercise based on the Automate, Guide, and Challenge levels, a clickable version of the week example, a cost calculator that uses the SHRM, Gallup, Oxford Economics, and ATD figures already cited in the article, checklists for leaders and juniors, objection cards, and a short quiz. A follow-up prompt, "make it more interactive pls," added the self-check, slider, guess, definitions, checklists, cards, and quiz. A third prompt, "please revise the website to make it better and make sure the visual styles are cohesive in the slide deck and also the website, also make sure it has a light mode and dark mode," restyled the page to match my Figma slide deck (same fonts, colors, section labels, and Automate, Guide, and Challenge colors) and added a light and dark mode toggle.</p>
+<p><strong>How I used it:</strong></p><p>I used the web version to present the article for digital reading. The interactive pieces only use numbers that are already cited in the article, and the debt curve is labeled as a conceptual illustration rather than data.</p>
+  </details>
+ </div>
+</section>
+<footer class="band dark">
+ <div class="wrap">
+  <p class="sig">AI can help juniors perform like experts. It should also help them become experts.</p>
+  <p><b>Karen Xu</b> · 49747 - C · Professors Arthur Sugden &amp; Julie Wagner</p>
+  <p>The Cognitive Debt Behind AI Productivity · 23 November 2026</p>
+ </div>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const bar=$('#bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+
+/* hero debt curve */
+const E=(t,k)=>1-Math.exp(-t/k);
+const M={
+ all:{out:t=>.84+.1*E(t,2),sk:t=>.22+.08*E(t,4)-.003*t,txt:'The work looks finished from week one, but her independent skill barely grows. By the time she is expected to take on more, the gap is the widest it will ever be.'},
+ matched:{out:t=>.7+.24*E(t,4),sk:t=>.22+.66*E(t,6),txt:'Output starts a little lower because she does the parts that teach her. Her skill catches up, and the debt is paid down within the first year.'},
+ none:{out:t=>.22+.62*E(t,8),sk:t=>.22+.62*E(t,8)-.01,txt:'No debt, but also none of the speed. Output stays low for months, which is why banning AI is not the answer either.'}
+};
+let mode='all';
+const svg=$('#curve'), box=$('#curvebox');
+const draw=()=>{
+ const W=box.clientWidth,H=box.clientHeight,narrow=W<520;
+ const L=12,R=narrow?62:80,T=26,B=34,iw=W-L-R,ih=H-T-B;
+ const x=t=>L+iw*t/18, y=v=>T+ih*(1-v);
+ const m=M[mode],N=72,ts=[...Array(N+1)].map((_,i)=>18*i/N);
+ const po=ts.map(t=>[x(t),y(m.out(t))]), ps=ts.map(t=>[x(t),y(Math.max(0,m.sk(t)))]);
+ const line=p=>'M'+p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
+ const area=line(po)+'L'+ps.slice().reverse().map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L')+'Z';
+ const ticks=(narrow?[0,6,12,18]:[0,3,6,9,12,15,18]).map(t=>`<text x="${x(t)}" y="${H-10}" text-anchor="${t===0?'start':'middle'}" style="fill:var(--mute)">${t===0?'Start':t+' mo'}</text>`).join('');
+ const mk=(t,lab)=>`<line x1="${x(t)}" x2="${x(t)}" y1="${T-6}" y2="${T+ih}" style="stroke:var(--mute)" stroke-dasharray="3 4"/><text x="${x(t)+6}" y="${T+8}" style="fill:var(--mute)">${lab}</text>`;
+ const oe=po[N],se=ps[N],gap=Math.abs(oe[1]-se[1])<20,g18=m.out(14)-Math.max(0,m.sk(14));
+ svg.innerHTML=`<line x1="${L}" x2="${L+iw}" y1="${T+ih}" y2="${T+ih}" style="stroke:var(--ink)"/>${ticks}
+ <path d="${area}" style="fill:var(--claretbg)"/>
+ ${mk(3,narrow?'3 mo':'3 months: skills slip')}${mk(12,narrow?'1 yr':'1 year: much harder to recover')}
+ <path d="${line(po)}" fill="none" style="stroke:var(--ink)" stroke-width="2"/>
+ <path d="${line(ps)}" fill="none" style="stroke:var(--red)" stroke-width="2.5"/>
+ <text x="${oe[0]+8}" y="${oe[1]+(gap?-6:5)}" style="font-weight:600">Output</text>
+ <text x="${se[0]+8}" y="${se[1]+(gap?16:5)}" style="fill:var(--red);font-weight:600">Skill</text>
+ ${g18>.2?`<text class="it" x="${x(14)}" y="${(y(m.out(14))+y(Math.max(0,m.sk(14))))/2+7}" text-anchor="middle">Cognitive debt</text>`:''}`;
+ const mo=+$('#mo').value,cx=x(mo),co=y(m.out(mo)),cs=y(Math.max(0,m.sk(mo))),g=m.out(mo)-Math.max(0,m.sk(mo));
+ svg.insertAdjacentHTML('beforeend',`<line x1="${cx}" x2="${cx}" y1="${T}" y2="${T+ih}" style="stroke:var(--ink)" stroke-width="1"/><circle cx="${cx}" cy="${co}" r="6" style="fill:var(--ink)"/><circle cx="${cx}" cy="${cs}" r="6" style="fill:var(--red)"/>`);
+ $('#mo-out').textContent=mo===0?'Start':mo===1?'1 month':mo+' months';
+ $('#gap-i').style.width=Math.max(0,Math.min(100,g/0.75*100))+'%';
+ const lvl=g>.45?'Large':g>.2?'Moderate':g>.04?'Small':'None';
+$('#readout').innerHTML=`<b style="font:500 19px var(--serif)">${lvl} debt at ${mo===0?'the start':mo+(mo===1?' month':' months')}.</b> ${m.txt}`;
+};
+$('#mo').addEventListener('input',draw);
+const cro=new ResizeObserver(draw);cro.observe(box);
+$$('.hero .modes button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.hero .modes button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()}));
+
+/* diverging bar rows */
+const bars=(el,rows,lo,hi)=>{
+ const z=100*(-lo)/(hi-lo);
+ el.innerHTML=rows.map(r=>{const w=100*Math.abs(r.v)/(hi-lo),l=r.v<0?z-w:z;
+  return `<div class="row"><div class="lab"><b>${r.a}</b><span>${r.b}</span></div><div class="track"><div class="zero" style="left:${z}%"></div><div class="b ${r.c}" style="left:${l}%;width:${Math.max(w,.6)}%"></div></div><div class="val">${r.t}</div></div>`}).join('');
+};
+
+
+/* bastani toggle */
+let bt='p';
+const bas=()=>{const el=$('#bastani');if(!el)return;const P=bt==='p';
+ bars(el,[{a:'ChatGPT',b:P?'practice, with AI':'exam, AI removed',v:P?48:-17,t:P?'+48%':'−17%',c:P?'quiet':'neg'},{a:'Hint-based tutor',b:P?'practice, with AI':'exam, AI removed',v:P?127:0,t:P?'+127%':'about 0',c:P?'quiet':'pos'}],-30,130);
+ $('#bas-r').textContent=P?'With AI available, both groups did far better than students without it.':'Take the AI away and the ChatGPT group falls below students who never had it. The tutor group holds steady.';
+ $$('#bas-t button').forEach(o=>o.setAttribute('aria-pressed',o.dataset.v===bt))};
+$$('#bas-t button').forEach(o=>o.addEventListener('click',()=>{bt=o.dataset.v;bas()}));bas();
+
+/* metr guess */
+const gin=$('#g-in'),gout=$('#g-out');let shown=false;
+const gtxt=v=>v===0?'No change':v>0?v+'% faster':(-v)+'% slower';
+const metr=()=>{const g=+gin.value;gout.textContent=gtxt(g);
+ bars($('#metr'),[{a:'Your guess',b:'before seeing the result',v:g,t:gtxt(g),c:'you'},{a:'Expected before',b:'developers predicted',v:24,t:'24% faster',c:'quiet'},{a:'Believed after',b:'developers reported',v:20,t:'20% faster',c:'quiet'},{a:'Actually measured',b:'task completion time',v:-19,t:'19% slower',c:'neg'}],-50,50);
+ const rows=$$('#metr .row');rows[3].classList.toggle('hide',!shown);rows[3].querySelector('.val').setAttribute('aria-hidden',!shown);
+ $('#g-res').textContent=shown?(g>-19?`You guessed ${gtxt(g).toLowerCase()}. Like the developers, you were more optimistic than the measured result.`:`You guessed ${gtxt(g).toLowerCase()}, more pessimistic than the developers themselves, who felt faster even after the study.`):'Set your guess, then reveal what the study measured.';
+ $('#g-go').textContent=shown?'Hide result':'Reveal';};
+if(gin){gin.addEventListener('input',metr);$('#g-go').addEventListener('click',()=>{shown=!shown;metr()});metr()}
+
+/* glossary */
+const GL={debt:['Cognitive debt','The long-term cost of letting AI do thinking you would otherwise learn to do yourself. It feels free at first; the cost shows up later.'],off:['Cognitive offloading','Using a tool to reduce the mental work of a task, like a calculator or GPS (Risko and Gilbert).'],dd:['Desirable difficulties','Struggles that slow practice down but make learning last, such as testing yourself instead of rereading (Bjork and Bjork).'],tacit:['Tacit knowledge','Know-how learned through practice, mentorship and real-world exposure rather than written down.'],cod:['Codified knowledge','Knowledge that is written down in textbooks, documents and procedures, which AI reproduces well.']};
+const pop=$('#pop');let popFor=null;
+const closePop=()=>{pop.style.display='none';if(popFor)popFor.setAttribute('aria-expanded','false');popFor=null};
+$$('.term').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();if(popFor===t){closePop();return}closePop();const d=GL[t.dataset.g];pop.innerHTML=`<b>${d[0]}</b>${d[1]}`;pop.style.display='block';const r=t.getBoundingClientRect(),pw=Math.min(300,innerWidth-32);pop.style.left=Math.max(16,Math.min(r.left+scrollX,innerWidth-pw-16))+'px';pop.style.top=(r.bottom+scrollY+8)+'px';t.setAttribute('aria-expanded','true');popFor=t}));
+addEventListener('click',closePop);addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+/* self-check */
+const SQ=['I accept an AI answer before I fully understand the problem.','I ask AI for the answer before trying the problem myself.','If someone asked "why?", I could not explain parts of my recent work.','I could not redo some of last month\u2019s work without AI.','I use AI for tasks that build skills my job depends on.'];
+const SO=[['Often',2],['Sometimes',1],['Rarely',0]];let sa={};
+const sc=()=>{const el=$('#sc-q');if(!el)return;
+ el.innerHTML=SQ.map((q,i)=>`<div class="q"><p>${q}</p><div class="opts">${SO.map(([l,v])=>`<button data-i="${i}" data-v="${v}" aria-pressed="${sa[i]===v}">${l}</button>`).join('')}</div></div>`).join('');
+ const n=Object.keys(sa).length,tot=Object.values(sa).reduce((a,b)=>a+b,0);
+ $('#sc-r').innerHTML=n<SQ.length?`${SQ.length-n} left to answer.`:tot>=7?'<b>Heavy debt.</b> Much of the thinking is being borrowed. Start with the <a href="#what-juniors-can-do-for-themselves">three habits</a> below.':tot>=4?'<b>Some debt.</b> You are offloading a few things worth learning. The <a href="#a-better-approach-match-the-help-to-the-task">three levels</a> can help you sort which.':'<b>Light debt.</b> You mostly use AI for tasks you have already mastered.'};
+if($('#sc-q')){$('#sc-q').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;sa[b.dataset.i]=+b.dataset.v;sc()});$('#sc-reset').addEventListener('click',()=>{sa={};sc()});sc()}
+
+/* checklists */
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return []}};
+const LD=['AI tools give hints, not finished answers, by default for Guide tasks','Tasks are labeled Automate, Guide or Challenge','Reviews ask juniors to explain why their solution works','Juniors sometimes solve problems without AI','Promotions count how people handle unfamiliar problems'];
+const HB=['Try before you ask: write my own approach first','Ask for a hint, not the answer','Explain it back in my own words before using an AI answer'];
+const checks=(id,items,on)=>{const el=$('#'+id);if(!el)return;const saved=store('cd-'+id);
+ el.innerHTML=items.map((t,i)=>`<label><input type="checkbox" id="${id}-${i}" ${saved.includes(i)?'checked':''}><span>${t}</span></label>`).join('');
+ const upd=()=>{const sel=items.map((_,i)=>i).filter(i=>$('#'+id+'-'+i).checked);store('cd-'+id,sel);on(sel)};el.addEventListener('change',upd);upd()};
+checks('lead',LD,sel=>{const n=sel.length;$('#lead-n').textContent=`${n} of 5 in place`;$('#lead-bar').style.width=n*20+'%';$('#lead-m').textContent=n===5?'Designed for learning':n>=3?'Getting there':n?'Mostly left to luck':'Left to luck'});
+checks('hab',HB,sel=>{$('#hab-plan').textContent=sel.length?'This week I will:\n'+sel.map(i=>'- '+HB[i]).join('\n'):'Pick at least one habit above.'});
+if($('#hab-copy'))$('#hab-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#hab-plan').textContent);$('#hab-msg').textContent='Copied.'}catch(e){$('#hab-msg').textContent='Copy is blocked here. Select the text above instead.'}});
+
+/* quiz */
+const QZ=[
+ {q:'In the high school math experiment, how did the ChatGPT group do on the exam without AI?',o:['Better than students with no AI','About the same','17% worse than students with no AI'],a:2,w:'They did 48% better in practice, then 17% worse on the exam (Bastani et al.).'},
+ {q:'How long did it take for doctors\u2019 detection rate without AI to drop?',o:['Three months','One year','Five years'],a:0,w:'It fell from 28.4% to 22.4% after only three months (Budzyń et al.).'},
+ {q:'For a new PM, which level fits writing a first PRD?',o:['Automate','Guide','Challenge'],a:1,w:'It builds a skill she is still learning, so AI should give feedback, not the draft.'},
+ {q:'In the METR study, what did AI actually do to experienced developers\u2019 speed?',o:['Made them 20% faster','No change','Made them 19% slower'],a:2,w:'They believed they were about 20% faster, but were measured 19% slower.'},
+ {q:'According to the 2026 Stanford update, where does the young-worker gap mostly come from?',o:['Layoffs','Fewer young people being hired','Lower pay'],a:1,w:'The adjustment happens mainly through reduced hiring of young workers.'}];
+let qa={};
+const quiz=()=>{const el=$('#qz');if(!el)return;
+ el.innerHTML=QZ.map((k,i)=>`<div class="q"><p>${i+1}. ${k.q}</p><div class="opts">${k.o.map((o,j)=>`<button data-i="${i}" data-j="${j}" class="${qa[i]===undefined?'':j===k.a?'right':qa[i]===j?'wrong':''}" ${qa[i]!==undefined?'disabled':''}>${o}</button>`).join('')}</div>${qa[i]!==undefined?`<p class="fb"><b>${qa[i]===k.a?'Right.':'Not quite.'}</b> ${k.w}</p>`:''}</div>`).join('');
+ const n=Object.keys(qa).length,r=Object.entries(qa).filter(([i,j])=>QZ[i].a===j).length;
+ $('#qz-s').textContent=n===QZ.length?`You got ${r} of ${QZ.length}.`:`${QZ.length-n} questions left.`};
+if($('#qz')){$('#qz').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;qa[b.dataset.i]=+b.dataset.j;quiz()});$('#qz-reset').addEventListener('click',()=>{qa={};quiz()});quiz()}
+
+
+/* theme toggle */
+const root=document.documentElement,tb=$('#theme');
+const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const cur=()=>root.dataset.theme||sys();
+const setT=t=>{root.dataset.theme=t;tb.setAttribute('aria-checked',t==='dark');try{localStorage.setItem('cd-theme',t)}catch(e){}draw()};
+let st=null;try{st=localStorage.getItem('cd-theme')}catch(e){}
+if(st)setT(st);else tb.setAttribute('aria-checked',cur()==='dark');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!root.dataset.theme){tb.setAttribute('aria-checked',sys()==='dark');draw()}});
+tb.addEventListener('click',()=>setT(cur()==='dark'?'light':'dark'));
+/* section spy */
+const PARTS=['the-answer-i-didnt-understand','from-one-persons-debt-to-the-companys','a-better-approach-match-the-help-to-the-task','the-pushback-and-why-it-doesnt-hold','works-cited','ai-disclosure'].map(id=>document.getElementById(id));
+const navA=$$('nav.toc .scroll a');
+const spy=()=>{const yv=scrollY+innerHeight*.3;let k=-1;PARTS.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top+scrollY<=yv)k=i});navA.forEach((a,i)=>a.classList.toggle('on',i===k));};
+addEventListener('scroll',spy,{passive:true});spy();
+
+/* dumbbells */
+$$('.dumb').forEach(d=>{const lo=+d.dataset.lo,hi=+d.dataset.hi,a=+d.dataset.a,b=+d.dataset.b,p=v=>100*(v-lo)/(hi-lo),tx=v=>p(v)>65?'transform:translateX(-100%)':p(v)<35?'transform:none':'';
+ d.innerHTML=`<div class="ln" style="left:${Math.min(p(a),p(b))}%;width:${Math.abs(p(a)-p(b))}%"></div><div class="pt" style="left:${p(a)}%"></div><div class="pt on" style="left:${p(b)}%"></div><span class="tag" style="left:${p(a)}%;${tx(a)}">${d.dataset.la}</span><span class="tag lo" style="left:${p(b)}%;${tx(b)}">${d.dataset.lb}</span>`});
+
+/* cost calculator */
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const calc=()=>{
+ const s=Math.max(0,+$('#salary').value||0), n=Math.max(0,Math.round(+$('#leavers').value||0));
+ $('#c-range').textContent=money(n*s*.5)+' – '+money(n*s*2);
+ $('#c-n').textContent=n===1?'1 junior':n+' juniors';
+ $('#c-low').textContent=money(n*s*.5); $('#c-high').textContent=money(n*s*2);
+ $('#c-hire').textContent=money(n*4700);
+ $('#c-weeks').textContent=(n*28).toLocaleString('en-US')+' weeks';
+ $('#c-years').textContent=n?Math.round(s*.5/1296)+'–'+Math.round(s*2/1296)+' years':'none';
+};
+if($('#salary')){['salary','leavers'].forEach(i=>$('#'+i).addEventListener('input',calc));$('#c-reset').addEventListener('click',()=>{$('#salary').value=95000;$('#leavers').value=3;calc()});calc()}
+
+/* task sorter */
+const TASKS=[
+ {t:'Generate boilerplate code for a new endpoint',a:'Automate',w:'Repetitive, teaches little, and mistakes are easy to spot.'},
+ {t:'Debug a failing test',a:'Guide',s:'Automate',w:'For a new engineer the struggle is the lesson. For a senior one it is routine, so it can be automated.'},
+ {t:'Decide which feature to cut before launch',a:'Challenge',w:'A costly judgment call she must own. Decide first, then ask AI to argue the other side.'},
+ {t:'Turn a meeting recording into notes',a:'Automate',w:'She would not lose an important skill if AI did this forever.'},
+ {t:'Turn user interviews into themes',a:'Guide',w:'A core skill she is still learning. AI should question her grouping, not do it.'},
+ {t:'Choose a design direction',a:'Challenge',w:'Once you see AI’s answer, it is much harder to form your own. Go first.'},
+ {t:'Resize design assets for different screens',a:'Automate',w:'No skill worth keeping is lost here.'},
+ {t:'Write your first PRD',a:'Guide',w:'Write it yourself, then ask AI to point out vague requirements.'},
+ {t:'Pick a system architecture',a:'Challenge',w:'Judgment with a high cost of being wrong. AI critiques; it does not decide.'}];
+let role='new', picks={};
+const LV=['Automate','Guide','Challenge'];
+const sorter=()=>{
+ const el=$('#tasks'); if(!el) return;
+ let right=0,done=0;
+ el.innerHTML=TASKS.map((k,i)=>{const ans=role==='senior'&&k.s?k.s:k.a,p=picks[i],ok=p===ans;if(p){done++;if(ok)right++}
+  return `<div class="task ${p?(ok?'ok':'no'):''}"><p>${k.t}</p><div class="opts">${LV.map(l=>`<button data-i="${i}" data-l="${l}" aria-pressed="${p===l}">${l}</button>`).join('')}</div>${p?`<p class="fb"><b>${ok?'Yes':'Better as '+ans}.</b> ${role==='senior'&&k.s?'For a senior engineer, this is routine.':k.w}</p>`:''}</div>`}).join('');
+ $('#score').textContent=done?`${right} of ${done} right · ${TASKS.length-done} left`:`${TASKS.length} tasks to sort`;
+};
+if($('#tasks')){
+ $('#tasks').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;picks[b.dataset.i]=b.dataset.l;sorter()});
+ $$('#roles button').forEach(b=>b.addEventListener('click',()=>{role=b.dataset.r;$$('#roles button').forEach(o=>o.setAttribute('aria-pressed',o===b));sorter()}));
+ $('#s-reset').addEventListener('click',()=>{picks={};sorter()});
+ sorter();
+}
+
+/* week */
+const WEEK=[
+ {d:'Mon',t:'Turn a stakeholder meeting into notes and action items',l:'Automate',she:'Spends five minutes checking that owners and deadlines are right.',ai:'Writes the notes.'},
+ {d:'Tue',t:'Find themes in four user interviews',l:'Guide',she:'Sorts the quotes herself, so she can defend every theme.',ai:'Asks which quotes she grouped too quickly and what pattern she might be missing.',k:0},
+ {d:'Wed',t:'Write the first draft of a PRD',l:'Guide',she:'Writes the problem statement and success metrics on her own.',ai:'Points out vague requirements and missing edge cases, without rewriting.',k:1},
+ {d:'Thu',t:'Decide whether to cut a feature to make the launch date',l:'Challenge',she:'Writes her recommendation and reasons before opening any AI tool.',ai:'Argues the other side, so her reasoning gets stronger.',k:2},
+ {d:'Fri',t:'Format release notes and update the project tracker',l:'Automate',she:'Checks the result.',ai:'Does the formatting and updates.'}];
+const SK=['Understanding users','Writing clear requirements','Making trade-offs'];
+let day=1, plan='matched';
+const week=()=>{
+ const el=$('#daycard'); if(!el) return;
+ const w=WEEK[day], all=plan==='all';
+ $$('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',i===day));
+ el.innerHTML=`<h4>${w.d}: ${w.t}</h4><span class="pill p-${all?'AI':w.l}">${all?'AI does it':w.l}</span>
+  <p><b>She:</b> ${all?'Pastes the AI’s answer in.':w.she}</p><p><b>AI:</b> ${all?'Does the whole task.':w.ai}</p>`;
+ $('#meters').innerHTML=`<div class="meter"><span>Work shipped this week</span><span class="s">5 of 5 days</span><div class="t"><i style="width:100%;background:var(--ink)"></i></div></div>`+
+  SK.map(s=>`<div class="meter"><span>${s}</span><span class="s" style="color:${all?'var(--claret)':'var(--teal)'}">${all?'Skipped':'Practiced'}</span><div class="t"><i style="width:${all?4:100}%;${all?'background:var(--red)':''}"></i></div></div>`).join('');
+};
+if($('#daycard')){
+ $('#days').innerHTML=WEEK.map((w,i)=>`<button data-d="${i}" aria-pressed="false">${w.d} <span class="pill p-${w.l}">${w.l}</span></button>`).join('');
+ $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;week()});
+ $$('#plans button').forEach(b=>b.addEventListener('click',()=>{plan=b.dataset.p;$$('#plans button').forEach(o=>o.setAttribute('aria-pressed',o===b));week()}));
+ addEventListener('keydown',e=>{if(!document.activeElement?.closest('#days'))return;if(e.key==='ArrowRight'){day=Math.min(4,day+1);week();$('#days').children[day].focus()}if(e.key==='ArrowLeft'){day=Math.max(0,day-1);week();$('#days').children[day].focus()}});
+ week();
+}
+}
+</script>
+</body>
+</html>
