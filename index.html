@@ -252,6 +252,30 @@ nav.toc .in{padding:0}
 .days .p-Automate{color:var(--mute)}.days .p-Guide{color:var(--blue)}.days .p-Challenge{color:var(--red)}
 .days button[aria-pressed=true] .pill{color:var(--onink);box-shadow:none;opacity:.85}
 @media(max-width:600px){.days{gap:4px}.days button{padding:8px 6px;font-size:14px}.days .pill{font-size:10.5px}}
+/* sidebar + protocol case study */
+.sidebar{background:var(--paper);border-top:2px solid var(--ink);padding:18px 22px 24px;margin:34px 0 38px}
+.sidebar h3{font:500 clamp(21px,2.2vw,25px)/1.15 var(--serif);margin:0 0 4px}
+.sidebar .sub{font-size:14px;color:var(--mute);margin:0 0 18px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.three>div{border-top:1px solid var(--rule);padding-top:12px}
+.three .n{font:500 13px var(--sans);color:var(--red);margin:0 0 2px}
+.three h4{font:500 21px/1.15 var(--serif);margin:0 0 10px}
+.three p{font-size:14.5px;line-height:1.45;margin:10px 0 0}
+.three .src{font-size:12px;margin-top:8px}
+.viz{height:64px;display:flex;flex-direction:column;justify-content:center;gap:7px;font-size:12px;color:var(--mute)}
+.viz .r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center}
+.viz .b{height:8px;background:var(--ink)}
+.viz .q{height:8px;border:1.5px dashed var(--mute)}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--blue)}
+.bignum{font:400 46px/1 var(--serif);color:var(--red);letter-spacing:-.02em}
+.proto{display:grid;gap:0}
+.proto .pr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}
+.proto.cmp .pr{grid-template-columns:130px minmax(0,1fr) minmax(0,1fr)}
+.proto .pr.hd{font-weight:600;font-size:13px;color:var(--mute);border-top:0;padding-bottom:4px}
+.proto .k{font-weight:600}
+.proto .k .pill{margin-top:2px}
+@media(max-width:600px){.three{grid-template-columns:minmax(0,1fr)}.proto .pr,.proto.cmp .pr{grid-template-columns:minmax(0,1fr);gap:4px}.proto.cmp .pr>div:nth-child(2)::before{content:"Engineering: ";font-weight:600}.proto.cmp .pr>div:nth-child(3)::before{content:"Design: ";font-weight:600}.proto .pr.hd{display:none}}
 </style>
 
 </head>
@@ -325,6 +349,12 @@ nav.toc .in{padding:0}
 <h2 id="from-one-persons-debt-to-the-companys">From one person's debt to the company's</h2>
 <p>The gap often appears at the worst time. When a launch goes badly or a system breaks, the junior may be asked to explain their work and struggle to do so. For the company, the cost is much larger than one mistake. A senior employee has to be pulled in, the fix can take weeks, and the junior who seemed ready for more responsibility is not.</p>
 <p>Across a whole team, this becomes a business problem in three ways. First, it is invisible, since no dashboard shows whether people could do the work again. Second, it adds up, as teams slowly lose their shared understanding of how their systems work. Software researcher Margaret-Anne Storey describes cognitive debt as <a href="https://arxiv.org/abs/2603.22106" target="_blank" rel="noopener">"the erosion of shared understanding"</a> across a team. Third, it empties the pipeline. A <a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/" target="_blank" rel="noopener">2025 Stanford study of payroll data</a> found that employment for software developers aged 22 to 25 fell by nearly 20% from its late-2022 peak, while older workers in the same jobs held steady. This indicates that AI may already be replacing the junior roles that would have produced a company's future experts.</p>
+<aside class="sidebar" aria-label="At a glance: three ways cognitive debt becomes a company problem"><h3>At a glance: how one person's debt becomes the company's</h3><p class="sub">The three business problems from this section, in brief.</p>
+<div class="three">
+<div><p class="n">1</p><h4>It is invisible</h4><div class="viz" aria-hidden="true"><div class="r"><span>Work shipped</span><i class="b" style="width:100%"></i></div><div class="r"><span>Could redo it</span><i class="q" style="width:100%"></i></div></div><p>Dashboards count designs shipped and tickets closed. None of them show whether people could do the work again.</p></div>
+<div><p class="n">2</p><h4>It adds up</h4><div class="viz" aria-hidden="true"><div class="dots"><i style="opacity:1"></i><i style="opacity:.75"></i><i style="opacity:.5"></i><i style="opacity:.3"></i><i style="opacity:.12"></i></div><span>Shared understanding, month by month</span></div><p>Teams slowly lose their shared understanding of how their own systems work.</p><p class="src">Storey, 2026</p></div>
+<div><p class="n">3</p><h4>It empties the pipeline</h4><div class="viz"><span class="bignum">&minus;20%</span></div><p>Employment for software developers aged 22 to 25 fell by nearly 20% from its late-2022 peak, while older workers held steady.</p><p class="src">Stanford Digital Economy Lab, 2025</p></div>
+</div></aside>
 <p>The picture has not improved since. When the same researchers <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">updated their study in August 2026</a>, employment for 22- to 25-year-olds in the most AI-exposed jobs was about 19% below where it would have been had it kept pace with their peers in less-exposed jobs, and the gap had widened steadily since they first reported it. Most of it came from companies hiring fewer young people rather than from layoffs. The authors also noticed a revealing pattern: young workers lost ground in jobs built on <button class="term" data-g="cod" aria-expanded="false">codified knowledge</button>, the kind written down in textbooks and documents, while experienced workers gained ground in jobs built on <button class="term" data-g="tacit" aria-expanded="false">tacit knowledge</button> learned through practice and mentorship. The study describes a trend and does not prove that AI is the cause, but it points to the same problem. Tacit knowledge is exactly what juniors build by doing the hard parts of the work themselves.</p>
 <div class="wide panel"><p class="eyebrow">Business · The pipeline</p><h3>The employment gap for young workers keeps widening</h3><p class="sub">Employment of 22- to 25-year-olds in the most AI-exposed jobs, compared with where it would be at the pace of peers in less-exposed jobs</p><div class="big">15% → 19%</div><div class="dumb" data-lo="0" data-hi="25" data-a="15" data-b="19" data-la="July 2025 data: 15%" data-lb="June 2026 data: 19%"></div><p class="src">Source: <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Brynjolfsson, Chandar &amp; Chen, Stanford Digital Economy Lab, August 2026 update</a>. Descriptive, not a causal estimate.</p></div>
 <p>The real danger is when companies stop developing juniors and expect to hire experienced people from outside instead. This is expensive. According to <a href="https://www.shrm.org/topics-tools/news/talent-acquisition/real-costs-recruitment" target="_blank" rel="noopener">SHRM</a>, the average cost per hire is nearly $4,700, and <a href="https://www.td.org/content/td-magazine/corporate-learning-keeps-holding-strong" target="_blank" rel="noopener">ATD</a> found that companies spent about $1,296 per employee on learning in a single year. <a href="https://www.staffcircle.com/blogs/why-is-employee-retention-important/" target="_blank" rel="noopener">Gallup</a> estimates that replacing an employee costs one-half to two times their salary, and a <a href="https://www.hrreview.co.uk/hr-news/recruitment/it-costs-over-30k-to-replace-a-staff-member" target="_blank" rel="noopener">UK study by Oxford Economics</a> found that new hires take an average of 28 weeks to reach full productivity. For companies with high turnover, these costs repeat every time someone leaves, which makes this cycle unsustainable in the long run. Conversely, companies that treat juniors as assets worth investing in gain employees who become more valuable each year, since they can catch AI's mistakes, solve the problems it cannot, and eventually train the next generation.</p>
@@ -359,6 +389,12 @@ nav.toc .in{padding:0}
 <p>On Wednesday, she writes the first draft of a PRD. This is also a Guide task. She writes the problem statement and success metrics on her own and then asks AI to point out vague requirements and missing edge cases, without rewriting the document for her.</p>
 <p>On Thursday, her team has to decide whether to cut a feature to make the launch date. This is a Challenge task. Before opening any AI tool, she writes a short paragraph with her recommendation and her reasons. Then she asks AI to argue the other side. If the counterargument changes her mind, she can explain why, and if it does not, her reasoning is now stronger. On Friday, she formats release notes and updates the project tracker, which are Automate tasks again.</p>
 <p>By the end of the week, AI has saved her hours on the tasks that teach little, and she has still practiced the three skills her manager will judge her on: understanding users, writing clear requirements, and making trade-offs. If she had let AI do all five days, her output might have looked the same, but only one version of her would be ready for a bigger role next year.</p>
+<h2 id="case-study-one-company-two-protocols">Case study: one company, two protocols</h2>
+<p>To show how the three levels could work in practice, imagine a 300-person software company that hires ten new engineers and five new product designers each year. Its leaders adopt the Automate, Guide, and Challenge levels, but they quickly learn that one rule cannot fit both teams. Engineering work can often be checked by a machine, since code either passes its tests or it does not. Design work is mostly checked by human judgment, so mistakes are harder to spot and AI's first answer is harder to forget.</p>
+<p><strong>The engineering protocol.</strong> The company sets up its tools so that the learning option is the default. For new hires, <a href="https://code.claude.com/docs/en/output-styles" target="_blank" rel="noopener">Claude Code's Learning style</a> is turned on in the team's shared settings. In this mode, Claude handles routine code itself but leaves "TODO(human)" markers where the developer must write key pieces on their own. Each ticket also carries a level label. Automate tickets, such as boilerplate code or test setup, can be written fully by AI as long as the tests pass. Guide tickets, such as debugging, ask the junior to write a short note on what they tried before asking AI for a hint. Challenge tickets, such as choosing a data model or a system architecture, require a one-paragraph design note written before any AI tool is opened, and AI is then asked to critique it. In code review, the reviewer asks the junior to explain one piece of logic in their own words, and once a quarter juniors fix a small bug with AI turned off.</p>
+<p><strong>The design protocol.</strong> Design needs different guardrails, because AI tools in design can generate whole screens. <a href="https://help.figma.com/hc/en-us/articles/23955143044247" target="_blank" rel="noopener">Figma's First Draft</a> feature, for example, can produce a design from a short prompt, which is useful but also the fastest way to skip the thinking. So the design protocol focuses on order rather than settings. Automate tasks include resizing assets, writing placeholder copy, and making variations of a layout that is already approved. For Guide tasks, such as synthesizing research or building a user flow, the junior groups the findings and sketches the flow first, and only then asks AI which user needs they may have missed. Challenge tasks, such as choosing a design direction, require at least two hand sketches before any generator is used, and AI-generated options come afterward as comparisons rather than starting points. In design critique, the junior explains why their direction fits the user research, and every few months the team runs a short sketching session on paper only.</p>
+<div class="wide panel"><p class="eyebrow">Solution · Two protocols</p><h3>The same three levels, set up differently for each team</h3><p class="sub">Illustrative case study. Switch teams, or compare them side by side.</p><div class="toolbar"><div class="modes" id="pteam" role="group" aria-label="Team"><button data-t="eng" aria-pressed="true">Engineering</button><button data-t="des" aria-pressed="false">Design</button><button data-t="cmp" aria-pressed="false">Compare</button></div></div><div class="proto" id="proto" aria-live="polite"></div></div>
+<p>The difference comes down to how easy it is to check the work. In engineering, a failing test often catches AI's mistakes, so more tasks can safely be automated. In design, a polished screen can hide a weak idea, so juniors need to form their own view earlier and more often. The three levels stay the same for both teams, but each protocol puts its guardrails where mistakes are hardest to see.</p>
 <h2 id="what-leaders-can-do">What leaders can do</h2>
 <ul>
 <li><p><strong>Set the defaults.</strong> Configure AI tools to give hints instead of finished answers for Guide tasks, so the better option is also the easier one. The tools already exist. ChatGPT added a <a href="https://openai.com/index/chatgpt-study-mode/" target="_blank" rel="noopener">study mode</a> in 2025 that guides users step by step instead of giving quick answers, and Anthropic's Claude Code has a <a href="https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471/" target="_blank" rel="noopener">learning style</a> that leaves key pieces of code for the developer to write and then reviews them. Companies can make modes like these the default for new hires.</p></li>
@@ -396,6 +432,7 @@ nav.toc .in{padding:0}
  <div class="refs" id="works-cited">
   <h2>Works Cited</h2>
 
+<p>Anthropic (2026). Output styles. <em>Claude Code Docs</em>. <a href="https://code.claude.com/docs/en/output-styles" target="_blank" rel="noopener">code.claude.com</a></p>
 <p>Arthur, W., Jr., Bennett, W., Jr., Stanush, P. L., &amp; McNelly, T. L. (1998). Factors that influence skill decay and retention: A quantitative review and analysis. <em>Human Performance, 11</em>(1), 57–101. <a href="https://www.gwern.net/doc/psychology/spaced-repetition/1998-arthur.pdf" target="_blank" rel="noopener">Gwern PDF</a></p>
 <p>Association for Talent Development (2018). Corporate learning keeps holding strong (2018 State of the Industry). <em>TD Magazine</em>. <a href="https://www.td.org/content/td-magazine/corporate-learning-keeps-holding-strong" target="_blank" rel="noopener">td.org</a></p>
 <p>Bastani, H., et al. (2025). Generative AI without guardrails can harm learning. <em>PNAS</em>. <a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">doi.org/10.1073/pnas.2422633122</a></p>
@@ -412,6 +449,7 @@ nav.toc .in{padding:0}
 <p>EL Tannir, K. (2026). Does artificial intelligence make you stupid? <em>Global Journal of Computer Science and Technology</em>. <a href="https://doi.org/10.34257/GJCSTG257948" target="_blank" rel="noopener">doi.org/10.34257/GJCSTG257948</a></p>
 <p>Engadget (2025). Anthropic brings Claude's learning mode to regular users and devs. <a href="https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471/" target="_blank" rel="noopener">engadget.com</a></p>
 <p>FAA study on automation and pilot skills (2010). <a href="https://www.avweb.com/news/report-automation-erodes-pilot-skills/" target="_blank" rel="noopener">Coverage in AVweb</a></p>
+<p>Figma (2026). Use First Draft with Figma AI. <em>Figma Help Center</em>. <a href="https://help.figma.com/hc/en-us/articles/23955143044247" target="_blank" rel="noopener">help.figma.com</a></p>
 <p>Gallup. Cost of replacing an employee. <a href="https://www.staffcircle.com/blogs/why-is-employee-retention-important/" target="_blank" rel="noopener">Cited via StaffCircle</a></p>
 <p>Gillespie, N., et al. (2025). Trust, attitudes and use of artificial intelligence: A global study 2025. University of Melbourne and KPMG. <a href="https://kpmg.com/mt/en/home/media/press-releases/2025/05/global-study-reveals-tension-between-ai-benefits-and-risks-and-highlights-a-governance-gap.html" target="_blank" rel="noopener">KPMG press release</a></p>
 <p>Jacobs, S. (2026). Google says AI now generates 75% of its new code, up from 25% in 2024. TechSpot. <a href="https://www.techspot.com/news/112152-google-ai-now-generates-75-new-code-up.html" target="_blank" rel="noopener">techspot.com</a></p>
@@ -438,7 +476,7 @@ nav.toc .in{padding:0}
 <p>During the writing stage, I used AI to clean up grammar, sentence structure, transitions, and readability. I reviewed the suggested edits and decided what to keep or change. In the final stage, I used Claude to check my sources and links and to draft additional sections, which I reviewed and edited before submitting.</p>
 
   <details>
-   <summary>Full prompt and response history (10 steps)</summary>
+   <summary>Full prompt and response history (11 steps)</summary>
 
 <h2 id="brainstorming-article-ideas">1. Brainstorming Article Ideas</h2>
 <p><strong>Prompt:</strong></p>
@@ -521,6 +559,10 @@ nav.toc .in{padding:0}
 <p><strong>Prompt:</strong></p><p>"can we try to make this into a interactive website"</p>
 <p><strong>AI Response (summary):</strong></p><p>Claude turned the final article into this web page. The article text and sources are the same as in the submitted document. Claude rebuilt the four figures as interactive graphics and added a conceptual "debt curve" with a month slider, a reader self-check, a guess-then-reveal version of the METR result, pop-up definitions for key terms, a task-sorting exercise based on the Automate, Guide, and Challenge levels, a clickable version of the week example, a cost calculator that uses the SHRM, Gallup, Oxford Economics, and ATD figures already cited in the article, checklists for leaders and juniors, objection cards, and a short quiz. A follow-up prompt, "make it more interactive pls," added the self-check, slider, guess, definitions, checklists, cards, and quiz. A third prompt, "please revise the website to make it better and make sure the visual styles are cohesive in the slide deck and also the website, also make sure it has a light mode and dark mode," restyled the page to match my Figma slide deck (same fonts, colors, section labels, and Automate, Guide, and Challenge colors) and added a light and dark mode toggle.</p>
 <p><strong>How I used it:</strong></p><p>I used the web version to present the article for digital reading. The interactive pieces only use numbers that are already cited in the article, and the debt curve is labeled as a conceptual illustration rather than data.</p>
+<h2>11. Revising After Instructor Feedback</h2>
+<p><strong>Prompt:</strong></p><p>[Shared my instructor's inline comments and overall feedback.] Feedback: "Consider using an example or case study to showcase how you would use technology to implement/design a system that balances the training levels you've outlined. How might an engineering protocol differ from a design protocol?" Inline comment: "This whole paragraph would be nice as a sidebar for quick consumption and visuals, in addition to the text."</p>
+<p><strong>AI Response (summary):</strong></p><p>Claude checked which inline comments the web version already addressed, then drafted a case study of a fictional company with separate engineering and design protocols for the Automate, Guide, and Challenge levels. It verified how Claude Code's Learning style and Figma's First Draft feature work against their documentation and added both as sources. It also added an at-a-glance sidebar for the three business problems and an interactive engineering and design comparison.</p>
+<p><strong>How I used it:</strong></p><p>I reviewed the case study and sidebar and kept them in both the paper and the web version so the two match.</p>
   </details>
  </div>
 </section>
@@ -702,6 +744,22 @@ if($('#tasks')){
  $('#s-reset').addEventListener('click',()=>{picks={};sorter()});
  sorter();
 }
+
+/* protocols */
+const PR=[
+ {k:'How work is checked',e:'Tests and code review',d:'Critique and user testing'},
+ {k:'Default setting',e:'Claude Code\u2019s Learning style on for new hires; it leaves TODO(human) markers for key pieces.',d:'Hand sketches come before any generator, such as Figma\u2019s First Draft.'},
+ {k:'Automate',l:'Automate',e:'Boilerplate code and test setup. AI writes it; the tests must pass.',d:'Resizing assets, placeholder copy, variations of an approved layout.'},
+ {k:'Guide',l:'Guide',e:'Debugging. Note what you tried, then ask AI for a hint.',d:'Research synthesis and user flows. Group and sketch first, then ask AI what you missed.'},
+ {k:'Challenge',l:'Challenge',e:'Data model or architecture. Write a design note first, then AI critiques it.',d:'Design direction. Two hand sketches first; AI options come after, as comparisons.'},
+ {k:'Explain it back',e:'In code review, explain one piece of logic in your own words.',d:'In critique, explain why the direction fits the research.'},
+ {k:'Practice without AI',e:'Once a quarter, fix a small bug with AI off.',d:'Every few months, a sketching session on paper only.'}];
+let pt='eng';
+const proto=()=>{const el=$('#proto');if(!el)return;const c=pt==='cmp';el.classList.toggle('cmp',c);
+ const key=r=>`<div class="k">${r.l?`<span class="pill p-${r.l}">${r.l}</span>`:r.k}</div>`;
+ el.innerHTML=(c?'<div class="pr hd"><div></div><div>Engineering</div><div>Design</div></div>':'')+PR.map(r=>`<div class="pr">${key(r)}${c?`<div>${r.e}</div><div>${r.d}</div>`:`<div>${pt==='eng'?r.e:r.d}</div>`}</div>`).join('');
+ $$('#pteam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===pt))};
+if($('#proto')){$$('#pteam button').forEach(b=>b.addEventListener('click',()=>{pt=b.dataset.t;proto()}));proto()}
 
 /* week */
 const WEEK=[
